@@ -351,7 +351,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                                         aria-label={`Show screenshot ${i + 1}`}
                                         className={`relative shrink-0 w-28 aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all ${i === currentSlide ? "border-gray-900" : "border-transparent opacity-60 hover:opacity-100"}`}
                                     >
-                                        <Image src={src} alt="" fill className="object-cover object-top" sizes="112px" />
+                                        <Image src={src} alt={`${product.name} screenshot ${i + 1}`} fill className="object-cover object-top" sizes="112px" />
                                     </button>
                                 ))}
                             </div>

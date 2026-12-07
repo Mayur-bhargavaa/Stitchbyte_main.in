@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-meta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ready-made Software You Can Launch in 48 Hours",
+  title: "Ready-made Software with Live Demos and Source Code",
   description:
-    "Ready-made software with live demos, a one-time price, full source code and set-up on your domain. Explore StitchByte's solutions and typically live within 24 to 48 hours once we have your domain, hosting access and content.",
+    "Ready-made software with live demos, a one-time price and full source code, set up on your domain. Typically live in 24 to 48 hours with your content.",
   path: "/prebuilt",
 });
 

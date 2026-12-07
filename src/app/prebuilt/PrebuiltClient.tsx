@@ -152,9 +152,9 @@ export default function PrebuiltClient({ products }: { products: Product[] }) {
                         Ready-made software, your brand
                     </span>
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-950 leading-[1.1] mb-5">
-                        Prebuilt SaaS software.
+                        Ready-made software.
                         <br />
-                        <span className="text-gray-500">Typically live in 24 to 48 hours after we have your domain and content. You own the code.</span>
+                        <span className="text-gray-500">Typically live in 24 to 48 hours. You own the code.</span>
                     </h1>
                     <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed mb-8">
                         Skip months of development and the agency price tag. Pick a production-ready platform, try the live demo, and we launch it on your domain.
