@@ -55,16 +55,18 @@ export async function generateMetadata(
     }
 
     const canonicalUrl = `${BASE_URL}/careers/${id}`;
+    const pageTitle = withBrand(`${job.title} | Careers`);
+    const pageDescription = `Apply for the ${job.title} position at StitchByte. Join our growing team in Alwar, Rajasthan.`;
 
     return {
-        title: withBrand(`${job.title} | Careers`),
-        description: `Apply for the ${job.title} position at StitchByte. Join our growing team in Alwar, Rajasthan.`,
+        title: pageTitle,
+        description: pageDescription,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: `${job.title} — Join StitchByte`,
-            description: `Apply for the ${job.title} position at StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             url: canonicalUrl,
             siteName: "StitchByte",
             type: "website",
@@ -72,8 +74,8 @@ export async function generateMetadata(
         },
         twitter: {
             card: "summary_large_image",
-            title: `${job.title} | Careers`,
-            description: `Apply for the ${job.title} position at StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             images: ["/og-image.png"],
         },
     };

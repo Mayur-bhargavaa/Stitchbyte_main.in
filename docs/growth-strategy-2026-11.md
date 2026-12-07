@@ -232,15 +232,18 @@ This is a **hypothesis to test**, not a proven plan. Test it with â‚¹10,000 to â
 
 ---
 
-## Appendix: status of the 25 tasks
+## Appendix: status of the 25 tasks (updated 2026-11-18)
 
-| Done in the product (not all deployed) | Not started, needs your decision |
+| Built (deploy to make it live) | Still open |
 |---|---|
-| Pixel, Conversions API, ad-click ID capture, event dedupe (T22) | Industry landing pages (T9) |
-| Three audit pages, SEO landing pages (T19, T11) | Service landing pages for each service (T10) |
-| Lead capture, scoring, alerts, reminders, follow-ups (T20, T21) | WhatsApp Business automation (T20; needs a provider) |
-| Pipeline stages and offline conversion events (T21) | Google Ads build, GBP, off-page authority (T12, T13, T17) |
-| Lead funnel dashboard (T24, partial: no spend or revenue) | Creative production, experiments log (T15, T23) |
-| Competitor snapshot, six sites (T3, partial) | Meta Ad Library and keyword research (needs tools) |
-
-Pipeline note: the brief's stages differ slightly from what is built. I can add `meeting_completed` and `reactivation`.
+| Pixel, Conversions API, ad-click ID capture, event de-duplication (T22) | Google Ads build and Google Business Profile setup (T12, T13, T17): done outside the code |
+| Three audit pages and SEO landing pages (T19, T11) | Real testimonials and verified results: need client confirmation |
+| Industry pages for e-commerce, hospitality, local business, startups, real estate (T9) | Industry case studies for local business, startups and real estate: none exist yet |
+| Service pages for website, Shopify, custom software, SEO, Meta Ads, digital marketing (T10) | WhatsApp Business automation (T20): needs a provider |
+| Business Launch System page and pricing page (T4, T5) | Confirm the draft inclusions and timeline on `/business-launch-system` (marked CONFIRM in `src/data/landing-pages.ts`) |
+| Build, Grow and Automate hubs, new navigation, footer, 404 (T7) | Creative production and an experiment log (T15, T23) |
+| Lead capture, scoring, alerts, reminders, follow-ups (T20, T21) | Meta Ad Library and keyword research (need tools) |
+| Pipeline with Meeting Completed and Reactivation stages (T21) | Core Web Vitals measurement (needs Lighthouse or PageSpeed Insights) |
+| Lead funnel dashboard with spend, revenue, CPL, cost per qualified lead, cost per meeting, CAC, ROAS (T24) | |
+| Automation workflow demos (illustrative) | |
+| Meta Ads launch kit: landing page per campaign and 25 creative concepts (`meta-ads-launch-kit.md`) | |

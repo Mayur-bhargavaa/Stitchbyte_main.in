@@ -599,7 +599,7 @@ export default async function SlugPage({ params }: PageProps) {
                   <Link href="/ui-ux" className="hover:text-gray-950">UI/UX Design</Link>
                   <Link href="/customized" className="hover:text-gray-950">Custom Development</Link>
                   <Link href="/prebuilt" className="hover:text-gray-950">Prebuilt Solutions</Link>
-                  <Link href="/marketing" className="hover:text-gray-950">Digital Marketing</Link>
+                  <Link href="/digital-marketing" className="hover:text-gray-950">Digital Marketing</Link>
                 </div>
               </div>
             </div>

@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!match) {
     return {
-      title: "Premium Digital Agency",
-      description: "StitchByte is a premier custom software, SEO, and digital marketing agency serving global clients.",
+      title: "Digital Agency in India",
+      description: "StitchByte is an Alwar-based digital agency: websites, Meta Ads, automation and design for businesses across India.",
       robots: { index: false, follow: true },
     };
   }
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   } else if (match.type === "service-national") {
     const { service, locationName } = match;
     titleText = `${service.name} | Best ${service.name} in ${locationName}`;
-    descText = `Looking for a premier ${service.name} in ${locationName}? StitchByte delivers high-performance custom software and marketing solutions designed to drive growth.`;
+    descText = `Looking for ${service.name} in ${locationName}? StitchByte builds, markets and automates for businesses, with a written quote before you commit.`;
   }
 
   // Templated city/service pages stay out of search results until each has unique, hand-written content.

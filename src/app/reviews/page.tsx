@@ -5,18 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles, Star, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-interface ReviewCard {
-  name: string;
-  reviewTitle?: string;
-  reviewText: string;
-  rating: number;
-  avatarUrl?: string;
-  serviceType?: string;
-  projectMonth?: string;
-  projectYear?: string;
-  projectSize?: string;
-}
+import { publicReviews, reviewDate, type ReviewCard } from "@/lib/reviews";
 
 export default function ReviewsPage() {
   const [reviewCards, setReviewCards] = useState<ReviewCard[]>([]);
@@ -29,19 +18,8 @@ export default function ReviewsPage() {
         const data = await response.json();
 
         if (response.ok && data.success && Array.isArray(data.reviewCards)) {
-          const incomingCards = data.reviewCards
-            .map((item: ReviewCard) => ({
-              name: typeof item?.name === "string" ? item.name.trim() : "",
-              reviewTitle: typeof item?.reviewTitle === "string" ? item.reviewTitle.trim() : "",
-              reviewText: typeof item?.reviewText === "string" ? item.reviewText.trim() : "",
-              rating: Math.min(5, Math.max(1, Number(item?.rating) || 5)),
-              avatarUrl: typeof item?.avatarUrl === "string" ? item.avatarUrl.trim() : "",
-              serviceType: typeof item?.serviceType === "string" ? item.serviceType.trim() : "",
-              projectMonth: typeof item?.projectMonth === "string" ? item.projectMonth.trim() : "",
-              projectYear: typeof item?.projectYear === "string" ? item.projectYear.trim() : "",
-              projectSize: typeof item?.projectSize === "string" ? item.projectSize.trim() : "",
-            }))
-            .filter((item: ReviewCard) => item.name && item.reviewText);
+          // Same rules as the homepage: permission, figures need a case study, name capitalisation
+          const incomingCards = publicReviews(data.reviewCards);
 
           setReviewCards(incomingCards);
         }
@@ -81,7 +59,7 @@ export default function ReviewsPage() {
               Reviews
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-gray-500 font-normal max-w-2xl mx-auto leading-relaxed mb-10 text-center">
-              A complete list of client feedback cards uploaded from the admin panel.
+              What clients say about working with StitchByte. Any result quoted in a review links to the case study behind it.
             </p>
           </div>
         </section>
@@ -111,7 +89,10 @@ export default function ReviewsPage() {
                         <User className="w-4 h-4" />
                       )}
                     </div>
-                    <p className="text-xl sm:text-2xl leading-none font-semibold tracking-tight lowercase">{review.name}</p>
+                    <div className="min-w-0">
+                      <p className="text-xl sm:text-2xl leading-none font-semibold tracking-tight">{review.name}</p>
+                      {review.role && <p className="mt-1 text-sm text-gray-500">{review.role}</p>}
+                    </div>
                   </div>
 
                   <h3 className="mt-5 sm:mt-6 text-2xl sm:text-3xl text-gray-900 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
@@ -122,19 +103,23 @@ export default function ReviewsPage() {
                     {review.reviewText}
                   </p>
 
-                  {(review.serviceType || review.projectMonth || review.projectYear || review.projectSize) && (
+                  {(review.serviceType || reviewDate(review) || review.projectSize) && (
                     <p className="mt-4 text-sm text-gray-500">
-                      Project Context: {[review.serviceType, [review.projectMonth, review.projectYear].filter(Boolean).join(" "), review.projectSize]
-                        .filter(Boolean)
-                        .join(" • ")}
+                      {[review.serviceType, reviewDate(review), review.projectSize].filter(Boolean).join(" • ")}
                     </p>
+                  )}
+                  {review.caseStudyUrl && (
+                    <Link href={review.caseStudyUrl} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-gray-900 underline underline-offset-4">
+                      Read the case study
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   )}
                 </div>
               ))}
             </div>
           ) : (
             <div className="max-w-2xl mx-auto text-center bg-white border border-gray-200 rounded-3xl p-8">
-              <p className="text-gray-500">No reviews added yet. Add text review cards from Admin Panel → Homepage Reviews.</p>
+              <p className="text-gray-500">Reviews are being added. In the meantime, see the work we have delivered.</p>
             </div>
           )}
 

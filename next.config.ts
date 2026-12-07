@@ -24,6 +24,14 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
+      // ── /marketing was a graphics gallery, now at /ui-ux/gallery. The marketing service lives at /meta-ads.
+      // Exact match only: /marketing/<case-study> pages are unchanged.
+      {
+        source: "/marketing",
+        destination: "/meta-ads",
+        permanent: true,
+      },
+
       // ── Old numeric blog IDs → /blog ──────────────────────────────────────
       // Covers: /blog/4, /blog/5, /blog/6, /blog/8, /blog/9, /blog/10 etc.
       {

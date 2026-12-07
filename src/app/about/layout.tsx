@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "About Our Alwar Web & Marketing Agency",
+export const metadata: Metadata = pageMetadata({
+  title: "About Our Alwar Web and Marketing Agency",
   description:
-    "Meet the Stitchbyte team helping brands grow through SEO strategy, digital presence, modern web development, and intuitive UX/UI.",
-  alternates: {
-    canonical: "https://stitchbyte.in/about",
-  },
-  openGraph: {
-    title: "About StitchByte | SEO, Web Development & UX/UI Team",
-    description:
-      "Meet the Stitchbyte team helping brands grow through SEO strategy, digital presence, modern web development, and intuitive UX/UI.",
-    type: "website",
-    url: "https://stitchbyte.in/about",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "About Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About StitchByte | SEO, Web Development & UX/UI Team",
-    description:
-      "Meet the Stitchbyte team helping brands grow through SEO strategy, digital presence, modern web development, and intuitive UX/UI.",
-    images: ["/og-image.png"],
-  },
-};
+    "Meet the StitchByte team in Alwar. We build websites, run Meta Ads and social media, automate WhatsApp and CRM work, and design graphics and UI/UX for you.",
+  path: "/about",
+});
 
 export default function AboutLayout({
   children,
@@ -32,13 +16,13 @@ export default function AboutLayout({
   const aboutPageSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    name: "About Stitchbyte",
+    name: "About StitchByte",
     description:
-      "Meet the Stitchbyte team helping brands grow through SEO strategy, digital presence, modern web development, and intuitive UX/UI.",
+      "Meet the StitchByte team helping brands grow through SEO strategy, digital presence, modern web development, and intuitive UX/UI.",
     url: "https://stitchbyte.in/about",
     mainEntity: {
       "@type": "Organization",
-      name: "Stitchbyte",
+      name: "StitchByte",
       url: "https://stitchbyte.in",
       logo: "https://stitchbyte.in/logo-stitchbyte.png",
       foundingDate: "2024",

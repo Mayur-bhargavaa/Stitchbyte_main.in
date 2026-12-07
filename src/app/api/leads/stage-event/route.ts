@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
         // event_source / lead_event_source mark these as CRM stage updates (Meta's "Conversions API for CRM" format)
         customData: {
             event_source: "crm",
-            lead_event_source: "Stitchbyte CRM",
+            lead_event_source: "StitchByte CRM",
             ...(eventName === "Purchase" && Number.isFinite(value) && value > 0
                 ? { value, currency: "INR" }
                 : { lead_stage: status }),

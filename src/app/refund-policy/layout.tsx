@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Cancellation & Refund Policy",
+export const metadata: Metadata = pageMetadata({
+  title: "Cancellation and Refund Policy",
   description:
-    "Read the StitchByte Cancellation and Refund Policy to understand project cancellation, milestones, refunds, and service terms.",
-  alternates: {
-    canonical: "https://stitchbyte.in/refund-policy",
-  },
-  openGraph: {
-    title: "Cancellation & Refund Policy - StitchByte",
-    description:
-      "Understand the cancellation and refund terms for web development, design, and SEO services at StitchByte.",
-    type: "website",
-    url: "https://stitchbyte.in/refund-policy",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "StitchByte Refund Policy" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Cancellation & Refund Policy | StitchByte",
-    description:
-      "Understand the cancellation and refund terms for web development, design, and SEO services at StitchByte.",
-    images: ["/og-image.png"],
-  },
-};
+    "StitchByte's cancellation and refund policy: how project cancellation, milestones and refunds work for websites, design, ads and automation services we provide.",
+  path: "/refund-policy",
+});
 
 export default function RefundLayout({
   children,

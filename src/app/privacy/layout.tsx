@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Read the Stitchbyte privacy policy to understand how we collect, use, and protect your personal data across our SEO, web development, and UX/UI services.",
-  alternates: {
-    canonical: "https://stitchbyte.in/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | Your Data Protection Rights - StitchByte",
-    description:
-      "Read the Stitchbyte privacy policy to understand how we collect, use, and protect your personal data when using our SEO, web development, and UX/UI services.",
-    type: "website",
-    url: "https://stitchbyte.in/privacy",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Stitchbyte Privacy Policy" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy | StitchByte",
-    description:
-      "Read the Stitchbyte privacy policy to understand how we collect, use, and protect your personal data.",
-    images: ["/og-image.png"],
-  },
-};
+    "How StitchByte collects, uses and protects your personal data, including cookies and tracking, your rights, and how to contact us about your information.",
+  path: "/privacy",
+});
 
 export default function PrivacyLayout({
   children,

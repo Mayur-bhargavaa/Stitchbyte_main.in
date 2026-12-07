@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
+import { PRICES } from "@/data/prices";
 import SeoLanding from "@/components/seo/SeoLanding";
 
 const path = "/website-development-company-in-jaipur";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Website Development Company for Jaipur Businesses",
   description:
-    "How to choose a website development company in Jaipur, what a business website needs to bring in enquiries, and how Stitchbyte builds Next.js, Shopify and WordPress sites.",
-  alternates: { canonical: `https://stitchbyte.in${path}` },
-  openGraph: { title: "Website Development Company for Jaipur Businesses | Stitchbyte", url: `https://stitchbyte.in${path}`, type: "article" },
-};
+    "Choosing a web developer in Jaipur? What a business website needs to bring in calls and enquiries, and how StitchByte builds it. Basic sites from ₹25,000.",
+  path,
+});
 
 export default function Page() {
   return (
     <SeoLanding
+      productName="Website Development Jaipur Page"
+      price={{ label: PRICES.websiteBasic.label, price: PRICES.websiteBasic.price, note: `One-time. Business Launch System ${PRICES.businessLaunch.price.toLowerCase()}` }}
+      proof={{ title: "Aarlo Hotel: direct enquiries", text: "A hotel website with a direct enquiry flow and geo-targeted Meta Ads.", href: "/marketing/aarlo-hotel-digital-presence" }}
       path={path}
       breadcrumb="Website Development in Jaipur"
       eyebrow="Website development for Jaipur businesses"
       h1="Website development company for Jaipur businesses that want more enquiries"
-      intro="A good business website does one job: it turns a visitor into a call, a WhatsApp message or an enquiry. Here is how to choose a web developer in Jaipur, what to ask before you hire, and how we build websites at Stitchbyte, based in Alwar, Rajasthan."
+      intro="A good business website does one job: it turns a visitor into a call, a WhatsApp message or an enquiry. Here is how to choose a web developer in Jaipur, what to ask before you hire, and how we build websites at StitchByte, based in Alwar, Rajasthan."
       cta={{ label: "Get My Free Website Audit", href: "/free-website-audit" }}
-      waText="Hi Stitchbyte, I am looking for website development for my business in Jaipur."
+      waText="Hi StitchByte, I am looking for website development for my business in Jaipur."
       sections={[
         {
           h2: "What a business website actually needs",
@@ -61,10 +65,10 @@ export default function Page() {
           ],
         },
         {
-          h2: "How we build at Stitchbyte",
+          h2: "How we build at StitchByte",
           paragraphs: [
             "We work in four stages. Discovery and audit: we look at your business, your customers and any existing site. Architecture and design: we plan the pages and the path from visitor to enquiry. Technical development: we build and test on mobile and desktop. Launch and scale: we launch, set up tracking and improve based on what the data shows.",
-            "Stitchbyte is based in Alwar, Rajasthan.",
+            "StitchByte is based in Alwar, Rajasthan.",
           ],
         },
         {
@@ -75,7 +79,7 @@ export default function Page() {
         },
       ]}
       faqs={[
-        { q: "Do you work with businesses in Jaipur?", a: "Stitchbyte operates from Alwar, Rajasthan. If you are in Jaipur, contact us by call, WhatsApp or the audit form and we will explain how we would work together." },
+        { q: "Do you work with businesses in Jaipur?", a: "StitchByte operates from Alwar, Rajasthan. If you are in Jaipur, contact us by call, WhatsApp or the audit form and we will explain how we would work together." },
         { q: "How long does a business website take?", a: "It depends on the scope. A simple business site is much faster than a store or custom platform. We confirm the timeline in writing after we understand what you need." },
         { q: "Will I own my website?", a: "Ownership should be agreed before work starts. Ask any developer, including us, to confirm in the proposal who owns the code, domain and hosting." },
         { q: "Can you improve my existing website instead of rebuilding it?", a: "Often, yes. Our free website audit shows what is stopping visitors from enquiring, and whether fixing the current site is enough." },

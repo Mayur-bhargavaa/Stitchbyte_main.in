@@ -1,3 +1,5 @@
+import { publicBlogSlug } from "@/lib/blog-slug";
+import { cleanSlug } from "@/lib/slug";
 import { cache } from "react";
 import connectDB from "@/lib/mongoose";
 import CustomProject from "@/models/CustomProject";
@@ -40,7 +42,13 @@ export const getCustomProjects = cache(async (category?: string): Promise<Custom
 export const getCustomProject = cache(async (slug: string): Promise<CustomProjectData | null> => {
     try {
         await connectDB();
-        const doc = await CustomProject.findOne({ slug, isActive: true }).lean();
+        let doc = await CustomProject.findOne({ slug, isActive: true }).lean();
+        if (!doc) {
+            // Stored slugs can contain punctuation ("watch:-stream,-play-&-chat"); the public URL is the cleaned form.
+            const wanted = cleanSlug(slug);
+            const all = await CustomProject.find({ isActive: true }).lean();
+            doc = all.find((p: { slug?: string }) => cleanSlug(p.slug || "") === wanted) || null;
+        }
         return doc ? plain<CustomProjectData>(doc) : null;
     } catch (error) {
         console.error("getCustomProject failed:", error);
@@ -74,6 +82,9 @@ export interface MarketingStudyData {
     testimonialAuthor?: string;
     testimonialDesignation?: string;
     businessImpact?: string;
+    service?: "websites" | "ads" | "automation" | "design" | "";
+    numbersApproved?: boolean;
+    beforeAfter?: { label: string; before: string; after: string; period: string }[];
 }
 
 export const getMarketingStudies = cache(async (): Promise<MarketingStudyData[]> => {
@@ -167,7 +178,7 @@ export const getBlogPosts = cache(async (): Promise<BlogListItem[]> => {
                 createdAt: true, readTime: true, category: true, coverImage: true, pdfUrl: true,
             },
         });
-        return plain<BlogListItem[]>(blogs);
+        return plain<BlogListItem[]>(blogs.map((b) => ({ ...b, slug: publicBlogSlug(b.title, b.slug) })));
     } catch (error) {
         console.error("getBlogPosts failed:", error);
         return [];

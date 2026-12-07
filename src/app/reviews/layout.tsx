@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Client Reviews & Testimonials in Alwar",
+export const metadata: Metadata = pageMetadata({
+  title: "Client Reviews and Testimonials",
   description:
-    "Read real client reviews and testimonials about Stitchbyte's SEO, web development, UX/UI design, and digital marketing services.",
-  alternates: {
-    canonical: "https://stitchbyte.in/reviews",
-  },
-  openGraph: {
-    title: "Client Reviews & Testimonials | StitchByte",
-    description:
-      "Read real client reviews and testimonials about Stitchbyte's SEO, web development, UX/UI design, and digital marketing services.",
-    type: "website",
-    url: "https://stitchbyte.in/reviews",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Stitchbyte Client Reviews" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Client Reviews & Testimonials | StitchByte",
-    description:
-      "Read real client reviews and testimonials about Stitchbyte's SEO, web development, UX/UI design, and digital marketing services.",
-    images: ["/og-image.png"],
-  },
-};
+    "Read what StitchByte clients say about their websites, ads and automation projects. Every result quoted in a review links to the case study behind it.",
+  path: "/reviews",
+});
 
 export default function ReviewsLayout({
   children,
@@ -33,7 +17,7 @@ export default function ReviewsLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://stitchbyte.in/#organization",
-    name: "Stitchbyte",
+    name: "StitchByte",
     url: "https://stitchbyte.in",
     aggregateRating: {
       "@type": "AggregateRating",

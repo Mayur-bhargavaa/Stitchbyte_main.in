@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { trackStrategyCallClick } from "@/lib/meta-events";
 
 /**
  * "Book a Strategy Call" button. Uses the booking link saved in the admin Integrations page;
@@ -29,15 +30,17 @@ export default function StrategyCallLink({
     };
   }, []);
 
+  const onClick = () => trackStrategyCallClick({ page: typeof window !== "undefined" ? window.location.pathname : undefined });
+
   if (url) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
         {children}
       </a>
     );
   }
   return (
-    <Link href="/contact" className={className}>
+    <Link href="/contact" className={className} onClick={onClick}>
       {children}
     </Link>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { newEventId, trackMeta } from "@/lib/meta-events";
+import { newEventId, trackEvent } from "@/lib/meta-events";
 
 /** Fires a Meta `Contact` event when a visitor clicks any WhatsApp, phone or mailto link. */
 export default function ContactClickTracker() {
@@ -15,7 +15,7 @@ export default function ContactClickTracker() {
       else if (href.startsWith("tel:")) channel = "phone";
       else if (href.startsWith("mailto:")) channel = "email";
       if (!channel) return;
-      trackMeta("Contact", newEventId(), { channel, page: window.location.pathname });
+      trackEvent("Contact", newEventId(), { channel, page: window.location.pathname });
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

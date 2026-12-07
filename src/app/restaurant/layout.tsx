@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Restaurant Management System in Alwar",
   description:
-    "Launch your restaurant online with StitchByte's restaurant management system featuring QR-based menus, real-time ordering, and merchant dashboards.",
-  alternates: {
-    canonical: "https://stitchbyte.in/restaurant",
-  },
-  openGraph: {
-    title: "Restaurant Management System | QR Menu & Online Ordering - StitchByte",
-    description:
-      "Launch your restaurant online with StitchByte's restaurant management system featuring QR-based menus, real-time ordering, and merchant dashboards.",
-    type: "website",
-    url: "https://stitchbyte.in/restaurant",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "StitchByte Restaurant System" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Restaurant Management System | StitchByte",
-    description:
-      "Launch your restaurant online with StitchByte's restaurant management system featuring QR-based menus, real-time ordering, and merchant dashboards.",
-    images: ["/og-image.png"],
-  },
-};
+    "QR menus, online ordering and a merchant dashboard in one restaurant management system from StitchByte. See how it works and request a demo for your restaurant.",
+  path: "/restaurant",
+});
 
 export default function RestaurantLayout({
   children,
@@ -45,7 +29,7 @@ export default function RestaurantLayout({
     },
     publisher: {
       "@type": "Organization",
-      name: "Stitchbyte",
+      name: "StitchByte",
       url: "https://stitchbyte.in",
     },
     url: "https://stitchbyte.in/restaurant",

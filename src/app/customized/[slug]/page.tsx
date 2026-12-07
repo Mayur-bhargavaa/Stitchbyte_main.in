@@ -1,4 +1,5 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { cleanSlug } from "@/lib/slug";
 import Link from "next/link";
 import Image from "next/image";
 import { 
@@ -52,7 +53,7 @@ export const revalidate = 3600;
 
 export async function generateStaticParams() {
     const projects = await getCustomProjects();
-    return projects.map((p) => ({ slug: p.slug }));
+    return projects.map((p) => ({ slug: cleanSlug(p.slug) }));
 }
 
 export default async function CustomizedAppDetailPage(
@@ -65,12 +66,18 @@ export default async function CustomizedAppDetailPage(
         notFound();
     }
 
+    // Old punctuated URLs (e.g. /customized/watch:-stream,-play-&-chat) redirect permanently to the clean one.
+    const canonicalSlug = cleanSlug(project.slug);
+    if (decodeURIComponent(rawSlug) !== canonicalSlug) {
+        permanentRedirect(`/customized/${canonicalSlug}`);
+    }
+
     return (
         <div className="min-h-screen bg-white text-gray-900 flex flex-col">
             <JsonLd data={breadcrumbJsonLd([
                 { name: "Home", path: "/" },
                 { name: "Customized Development", path: "/customized" },
-                { name: project.title, path: `/customized/${project.slug}` },
+                { name: project.title, path: `/customized/${cleanSlug(project.slug)}` },
             ])} />
             <Navbar />
 

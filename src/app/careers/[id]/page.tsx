@@ -524,7 +524,7 @@ export default function JobDetailPage() {
                             employmentType: job.type === "Full-time" ? "FULL_TIME" : job.type === "Part-time" ? "PART_TIME" : "FULL_TIME",
                             hiringOrganization: {
                                 "@type": "Organization",
-                                name: "Stitchbyte",
+                                name: "StitchByte",
                                 sameAs: "https://stitchbyte.in",
                                 logo: "https://stitchbyte.in/logo-stitchbyte.png",
                             },

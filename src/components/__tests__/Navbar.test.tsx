@@ -3,12 +3,10 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import Navbar from '../Navbar';
 
-// Mock next/navigation
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(() => '/'),
 }));
 
-// Mock next/image
 vi.mock('next/image', () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   default: (props: any) => {
@@ -18,45 +16,45 @@ vi.mock('next/image', () => ({
 }));
 
 describe('Navbar Component', () => {
-  it('renders Navbar correctly on desktop screen', () => {
+  it('renders the new menu on desktop', () => {
     render(<Navbar />);
-    
-    // Check that main desktop links exist
-    expect(screen.getByText('Prebuilt')).toBeInTheDocument();
-    expect(screen.getByText('Customized')).toBeInTheDocument();
-    expect(screen.getByText('Marketing')).toBeInTheDocument();
-    expect(screen.getByText('Automation')).toBeInTheDocument();
-    expect(screen.getByText('Case Studies')).toBeInTheDocument();
-    expect(screen.getByText('About Us')).toBeInTheDocument();
-    expect(screen.queryByText('Contact Us')).not.toBeInTheDocument();
+
+    expect(screen.getByRole('button', { name: /Services/ })).toBeInTheDocument();
+    for (const label of ['Ready-made Software', 'Work', 'Pricing', 'About', 'Blog']) {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href');
+    }
+    expect(screen.queryByText('Get a Quote')).not.toBeInTheDocument();
+    expect(screen.queryByText('Prebuilt')).not.toBeInTheDocument();
   });
 
-  it('toggles mobile menu dropdown when hamburger button is clicked', () => {
+  it('has a single strategy-call button and no other CTA', () => {
     render(<Navbar />);
+    // Desktop CTA only; the mobile one is inside the closed menu.
+    expect(screen.getAllByText('Book a Free Strategy Call')).toHaveLength(1);
+  });
 
-    // Mobile menu starts closed, check that mobile links are not visible
-    // In this component, mobile menu list is conditionally rendered
-    const initialLinks = screen.queryAllByRole('link', { name: 'Prebuilt' });
-    // Should render only the desktop link since mobile menu is closed
-    expect(initialLinks.length).toBe(1);
+  it('shows the four services in the Services dropdown', () => {
+    render(<Navbar />);
+    fireEvent.click(screen.getAllByRole('button', { name: /Services/ })[0]);
+    for (const label of ['Websites', 'Meta Ads and Social Media', 'Automation', 'Graphic Design and UI/UX']) {
+      expect(screen.getByRole('link', { name: new RegExp(label) })).toBeInTheDocument();
+    }
+  });
 
-    // Find the toggle button
-    const toggleButton = screen.getByRole('button');
-    expect(toggleButton).toBeInTheDocument();
+  it('has a WhatsApp link and no phone button', () => {
+    render(<Navbar />);
+    expect(screen.getByRole('link', { name: 'Chat on WhatsApp' })).toHaveAttribute('href', expect.stringContaining('wa.me/919461330819'));
+    expect(screen.queryByRole('link', { name: 'Call StitchByte' })).not.toBeInTheDocument();
+  });
 
-    // Click to open
-    fireEvent.click(toggleButton);
-
-    // Now mobile links should be visible in the DOM
-    const openLinks = screen.getAllByRole('link', { name: 'Prebuilt' });
-    // Should render both desktop and mobile version
-    expect(openLinks.length).toBe(2);
-
-    // Click again to close
-    fireEvent.click(toggleButton);
-
-    // Mobile links should be gone
-    const closedLinks = screen.getAllByRole('link', { name: 'Prebuilt' });
-    expect(closedLinks.length).toBe(1);
+  it('toggles the mobile menu and its CTA', () => {
+    render(<Navbar />);
+    const toggle = screen.getByRole('button', { name: 'Toggle menu' });
+    expect(screen.getAllByRole('link', { name: 'Pricing' }).length).toBe(1);
+    fireEvent.click(toggle);
+    expect(screen.getAllByRole('link', { name: 'Pricing' }).length).toBe(2);
+    expect(screen.getAllByText('Book a Free Strategy Call')).toHaveLength(2);
+    fireEvent.click(toggle);
+    expect(screen.getAllByRole('link', { name: 'Pricing' }).length).toBe(1);
   });
 });

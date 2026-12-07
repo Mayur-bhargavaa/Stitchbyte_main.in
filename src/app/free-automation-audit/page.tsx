@@ -8,7 +8,7 @@ const config: AuditConfig = {
   cta: "Get My Free Automation Audit",
   challengeLabel: "What takes up most of your team's time?",
   challengePlaceholder: "e.g. Replying to WhatsApp enquiries and following up leads",
-  waText: "Hi Stitchbyte, I want a free business automation audit.",
+  waText: "Hi StitchByte, I want a free business automation audit.",
   benefits: [
     "Find repetitive tasks that can be handled automatically",
     "See where leads are slipping through slow follow-up",

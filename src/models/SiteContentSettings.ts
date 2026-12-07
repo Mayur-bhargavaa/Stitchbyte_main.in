@@ -14,6 +14,8 @@ export interface IReviewCard {
   isVerified?: boolean;
   tags?: string[];
   projectDuration?: string;
+  caseStudyUrl?: string;
+  permissionGranted?: boolean;
 }
 
 export interface ISpotlightReel {
@@ -63,6 +65,8 @@ const SiteContentSettingsSchema = new Schema<ISiteContentSettings>(
             isVerified: { type: Boolean, default: false },
             tags: { type: [String], default: [] },
             projectDuration: { type: String, default: "" },
+            caseStudyUrl: { type: String, default: "" },
+            permissionGranted: { type: Boolean },
           },
           { _id: false }
         ),

@@ -175,6 +175,39 @@ export default function AboutPage() {
                 {/* Our Team Section */}
                 <section className="py-24 border-t border-gray-100 bg-white">
                     <div className="max-w-7xl mx-auto px-6">
+                        <div className="text-center mb-14 space-y-4">
+                            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-950">
+                                Build. Grow. Automate.
+                            </h2>
+                            <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+                                We build digital products, generate customer demand, and automate business operations.
+                            </p>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-6">
+                            {[
+                                { title: "Build", text: "Websites, Shopify stores, custom software, mobile apps and UI/UX design.", href: "/build" },
+                                { title: "Grow", text: "SEO, Meta Ads and digital marketing tied to tracking and lead follow-up.", href: "/grow" },
+                                { title: "Automate", text: "AI agents, WhatsApp, CRM and workflow automation that remove repetitive work.", href: "/automation" },
+                            ].map((x) => (
+                                <Link key={x.title} href={x.href} className="group p-8 rounded-3xl border border-gray-200 hover:border-gray-400 transition-colors">
+                                    <h3 className="text-xl font-bold text-gray-950 mb-2">{x.title}</h3>
+                                    <p className="text-gray-600 leading-relaxed mb-5">{x.text}</p>
+                                    <span className="inline-flex items-center gap-1 text-sm font-medium text-gray-900">
+                                        Explore {x.title.toLowerCase()}
+                                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                                    </span>
+                                </Link>
+                            ))}
+                        </div>
+                        <p className="text-center text-gray-600 mt-10">
+                            See how we have worked with real businesses on our{" "}
+                            <Link href="/work" className="underline font-medium text-gray-900">case studies page</Link>.
+                        </p>
+                    </div>
+                </section>
+
+                <section className="py-24 border-t border-gray-100 bg-white">
+                    <div className="max-w-7xl mx-auto px-6">
                         {/* Section Header */}
                         <div className="text-center mb-16 space-y-4">
                             <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-50 text-emerald-700 text-sm font-medium rounded-full border border-emerald-100">
@@ -264,7 +297,7 @@ export default function AboutPage() {
                                     </span>
                                     <h3 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Our Vision & Mission</h3>
                                     <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                                        To be the go-to growth partner for businesses worldwide — strengthening digital presence through search visibility, engineering excellence, and design purity.
+                                        To be the growth partner small and mid-size Indian businesses trust: one team for the website, the ads, the automation and the design.
                                     </p>
                                     <p className="text-gray-400 text-xs leading-relaxed">
                                         We make digital growth simple, scalable, and measurable by combining strategy, design, and engineering into practical solutions that deliver real business results.
@@ -342,9 +375,9 @@ export default function AboutPage() {
                             {[
                                 { icon: CheckCircle2, text: "100% Source Code Ownership", desc: "No licensing lock-in or hidden monthly fees." },
                                 { icon: Award, text: "Premium Quality Standards", desc: "Clean TypeScript and optimized Next.js frameworks." },
-                                { icon: Globe, text: "Global Client Base", desc: "Delivering solutions across multiple time zones." },
-                                { icon: Zap, text: "Fast Turnaround Time", desc: "Deployment ready prebuilts and rapid custom builds." },
-                                { icon: TrendingUp, text: "Scalable Solutions", desc: "Architecture prepared for high traffic spikes." },
+                                { icon: Globe, text: "Remote-Friendly Delivery", desc: "We work with clients over calls, email and WhatsApp." },
+                                { icon: Zap, text: "Clear Timelines", desc: "You get a real delivery timeline in writing before you commit." },
+                                { icon: TrendingUp, text: "Scalable Solutions", desc: "Built on Next.js with hosting you choose, so the site can grow with you." },
                                 { icon: Users, text: "Dedicated Support Team", desc: "Ongoing partnership to monitor and scale your project." },
                             ].map((item, i) => (
                                 <div key={i} className="group p-6 bg-white border border-gray-200 rounded-3xl hover:shadow-lg hover:border-gray-300 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
@@ -378,10 +411,10 @@ export default function AboutPage() {
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
                                     <Link
-                                        href="/contact"
+                                        href="/free-website-audit"
                                         className="group inline-flex items-center justify-center gap-2 px-10 py-5 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-all hover:shadow-xl hover:-translate-y-1"
                                     >
-                                        Get in Touch
+                                        Get Free Growth Audit
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </Link>
                                     <Link

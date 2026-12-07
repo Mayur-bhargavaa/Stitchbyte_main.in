@@ -5,6 +5,7 @@ import ChatbotVisibility from "@/components/ChatbotVisibility";
 import TrackingProvider from "@/components/TrackingProvider";
 import CookieConsent from "@/components/CookieConsent";
 import ContactClickTracker from "@/components/ContactClickTracker";
+import { BUSINESS } from "@/data/business";
 import { Suspense } from "react";
 import Script from "next/script";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -23,49 +24,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://stitchbyte.in"),
   title: {
-    default: "StitchByte | Custom Software & Digital Agency",
+    default: "StitchByte | Websites, Meta Ads, Automation and Design",
     template: "%s | StitchByte",
   },
   description:
-    "Stitchbyte is a premier software development agency building high-performance web applications, mobile apps, custom AI solutions, and SEO campaigns.",
-  keywords: [
-    "Stitchbyte",
-    "software development agency",
-    "web development company",
-    "AI development agency",
-    "digital transformation partner",
-    "e-commerce development agency",
-    "Next.js development company",
-    "React Native developers",
-    "SaaS application development",
-    "UI/UX design agency",
-    "enterprise software solutions",
-    "custom software Dubai",
-    "software development USA",
-    "web developers India",
-    "headless commerce development",
-    "Alwar",
-    "Digital Marketing Agency India",
-    "Best Digital Marketing Agency",
-    "SEO Agency India",
-    "Website Development Company India",
-    "Web Design Company India",
-    "Shopify Experts India",
-    "Shopify Development Company",
-    "WordPress Agency",
-    "React Development Company",
-    "MERN Stack Development",
-    "AI Automation Company",
-    "AI Development Company",
-    "Mobile App Development Company",
-    "Ecommerce Development Company",
-    "Branding Agency",
-    "UI UX Design Agency",
-    "Performance Marketing Agency",
-    "Google Ads Agency",
-    "Meta Ads Agency",
-    "Lead Generation Company"
-  ],
+    "StitchByte is an Alwar-based digital agency. We build websites, run Meta Ads and social media, automate WhatsApp and CRM work, and design graphics and UI/UX.",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -83,24 +46,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://stitchbyte.in",
-    siteName: "Stitchbyte",
-    title: "StitchByte | Custom Software & Digital Agency",
+    siteName: "StitchByte",
+    title: "StitchByte | Websites, Meta Ads, Automation and Design",
     description:
-      "Stitchbyte is a premier software development agency building high-performance web applications, mobile apps, custom AI solutions, and SEO campaigns.",
+      "StitchByte is an Alwar-based digital agency. We build websites, run Meta Ads and social media, automate WhatsApp and CRM work, and design graphics and UI/UX.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Stitchbyte — Custom Software & Digital Agency",
+        alt: "StitchByte: websites, Meta Ads, automation and design",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "StitchByte | Custom Software & Digital Agency",
+    title: "StitchByte | Websites, Meta Ads, Automation and Design",
     description:
-      "Stitchbyte is a premier software development agency building high-performance web applications, mobile apps, custom AI solutions, and SEO campaigns.",
+      "StitchByte is an Alwar-based digital agency. We build websites, run Meta Ads and social media, automate WhatsApp and CRM work, and design graphics and UI/UX.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -117,7 +80,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "StitchByte | Custom Software & Digital Agency",
+    title: "StitchByte | Websites, Meta Ads, Automation and Design",
   },
   formatDetection: {
     telephone: true,
@@ -187,19 +150,33 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://stitchbyte.in/#organization",
-    "name": "Stitchbyte",
+    "name": "StitchByte",
     "alternateName": ["Stitch", "Stitch Byte", "Stitch Agency", "Stitch Alwar"],
     "url": "https://stitchbyte.in",
     "logo": "https://stitchbyte.in/logo-stitchbyte.png",
     "slogan": "Let's Build Something Extraordinary together",
-    "description": "Stitchbyte is a global custom software development agency and digital transformation partner. We build web applications, native mobile apps, and enterprise AI solutions.",
+    "description": "StitchByte is an Alwar-based digital agency. We build websites, run Meta Ads and social media, automate WhatsApp and CRM work, and design graphics and UI/UX.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": BUSINESS.address.street,
+      "addressLocality": BUSINESS.address.locality,
+      "addressRegion": BUSINESS.address.region,
+      "postalCode": BUSINESS.address.postalCode,
+      "addressCountry": BUSINESS.address.country
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    },
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+91-94613-30819",
       "contactType": "sales",
       "email": "info@stitchbyte.in",
-      "areaServed": ["IN", "AE", "US"],
-      "availableLanguage": ["English", "Hindi", "Arabic"]
+      "areaServed": "IN",
+      "availableLanguage": ["English", "Hindi"]
     },
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61563772072392",
@@ -212,7 +189,7 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Stitchbyte",
+    "name": "StitchByte",
     "url": "https://stitchbyte.in",
     "description": "Custom Software Development, Web Development, Mobile Apps & Cognitive AI Solutions.",
     "publisher": {
@@ -238,7 +215,7 @@ export default function RootLayout({
         "provider": {
           "@id": "https://stitchbyte.in/#organization"
         },
-        "areaServed": ["IN", "AE", "US"],
+        "areaServed": "IN",
         "description": "Custom enterprise software engineering, database design, API integrations, and cloud infrastructure management."
       },
       {
@@ -248,7 +225,7 @@ export default function RootLayout({
         "provider": {
           "@id": "https://stitchbyte.in/#organization"
         },
-        "areaServed": ["IN", "AE", "US"],
+        "areaServed": "IN",
         "description": "Full-stack web application engineering utilizing React, Next.js, and Node.js for high-performance storefronts and platforms."
       },
       {
@@ -258,7 +235,7 @@ export default function RootLayout({
         "provider": {
           "@id": "https://stitchbyte.in/#organization"
         },
-        "areaServed": ["IN", "AE", "US"],
+        "areaServed": "IN",
         "description": "Custom Large Language Model (LLM) integrations, machine learning analytics, and cognitive workflow automation."
       },
       {
@@ -268,7 +245,7 @@ export default function RootLayout({
         "provider": {
           "@id": "https://stitchbyte.in/#organization"
         },
-        "areaServed": ["IN", "AE", "US"],
+        "areaServed": "IN",
         "description": "Atomic design systems, custom wireframes, interactive Figma prototypes, and conversion-focused interfaces."
       }
     ]
@@ -278,18 +255,18 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": "https://stitchbyte.in/#localbusiness",
-    "name": "Stitchbyte",
+    "name": "StitchByte",
     "image": "https://stitchbyte.in/logo-stitchbyte.png",
     "priceRange": "$$$",
     "telephone": "+91-94613-30819",
     "url": "https://stitchbyte.in",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "MIA Area",
-      "addressLocality": "Alwar",
-      "addressRegion": "Rajasthan",
-      "postalCode": "301030",
-      "addressCountry": "IN"
+      "streetAddress": BUSINESS.address.street,
+      "addressLocality": BUSINESS.address.locality,
+      "addressRegion": BUSINESS.address.region,
+      "postalCode": BUSINESS.address.postalCode,
+      "addressCountry": BUSINESS.address.country
     },
     "geo": {
       "@type": "GeoCoordinates",
@@ -322,11 +299,15 @@ export default function RootLayout({
       },
       {
         "@type": "AdministrativeArea",
-        "name": "Dubai"
+        "name": "Jaipur"
       },
       {
         "@type": "AdministrativeArea",
-        "name": "United States"
+        "name": "Bhiwadi"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "National Capital Region"
       }
     ]
   };
@@ -336,7 +317,6 @@ export default function RootLayout({
       <head>
         <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* Local Business Schema */}
         <JsonLd id="local-business-schema" data={localBusinessSchema} />
         {/* Organization Schema */}

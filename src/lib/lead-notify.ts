@@ -47,7 +47,7 @@ async function getMail(): Promise<{ t: nodemailer.Transporter; from: string; to:
     });
     transporterKey = key;
   }
-  return { t: transporter, from: c.smtpFrom || `Stitchbyte <${c.smtpUser}>`, to: c.leadNotifyTo };
+  return { t: transporter, from: c.smtpFrom || `StitchByte <${c.smtpUser}>`, to: c.leadNotifyTo };
 }
 
 /** Sends a test message with the live settings. Returns an error message or null on success. */
@@ -58,8 +58,8 @@ export async function sendTestEmail(to: string): Promise<string | null> {
     await m.t.sendMail({
       from: m.from,
       to,
-      subject: "Stitchbyte test email",
-      html: "<p>This is a test email from the Stitchbyte admin panel. Your mail settings work.</p>",
+      subject: "StitchByte test email",
+      html: "<p>This is a test email from the StitchByte admin panel. Your mail settings work.</p>",
     });
     return null;
   } catch (err) {
@@ -90,7 +90,7 @@ export async function notifyNewLead(
   }
   const { t, from, to } = mail;
   const waLink = `https://wa.me/${toWaNumber(lead.phone)}?text=${encodeURIComponent(
-    `Hi ${lead.name}, this is Stitchbyte. Thanks for your enquiry - when is a good time to talk?`
+    `Hi ${lead.name}, this is StitchByte. Thanks for your enquiry - when is a good time to talk?`
   )}`;
 
   const rows: Array<[string, unknown]> = [
@@ -145,14 +145,14 @@ export async function notifyNewLead(
         from,
         to: lead.email,
         replyTo: to,
-        subject: "We received your enquiry – Stitchbyte",
+        subject: "We received your enquiry – StitchByte",
         html: `
           <div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">
             <p>Hi ${esc(lead.name)},</p>
-            <p>Thanks for reaching out to Stitchbyte. We have your details and a member of our team will contact you shortly.</p>
+            <p>Thanks for reaching out to StitchByte. We have your details and a member of our team will contact you shortly.</p>
             <p>For a faster reply, message us on WhatsApp:
               <a href="https://wa.me/919461330819">+91 94613 30819</a></p>
-            <p>– Team Stitchbyte</p>
+            <p>– Team StitchByte</p>
           </div>`,
       });
       result.confirmation = true;
@@ -204,11 +204,11 @@ export async function sendLeadFollowUp(
   const wa = "https://wa.me/919461330819";
 
   const subject =
-    step === 1 ? `Following up on ${about} – Stitchbyte` : `Still interested in ${about}? – Stitchbyte`;
+    step === 1 ? `Following up on ${about} – StitchByte` : `Still interested in ${about}? – StitchByte`;
   const body =
     step === 1
       ? `<p>Hi ${esc(lead.name)},</p>
-         <p>You contacted Stitchbyte about <b>${esc(about)}</b>. We wanted to check whether you still need help and whether we can answer any questions.</p>
+         <p>You contacted StitchByte about <b>${esc(about)}</b>. We wanted to check whether you still need help and whether we can answer any questions.</p>
          <p>The quickest way to reach us is WhatsApp: <a href="${wa}">+91 94613 30819</a>. You can also reply to this email.</p>`
       : `<p>Hi ${esc(lead.name)},</p>
          <p>A quick last note about <b>${esc(about)}</b>. If it is still on your list, reply here or message us on <a href="${wa}">WhatsApp</a> and we will pick it up from there.</p>
@@ -221,7 +221,7 @@ export async function sendLeadFollowUp(
       replyTo,
       subject,
       html: `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5">${body}
-        <p>– Team Stitchbyte</p>
+        <p>– Team StitchByte</p>
         <p style="color:#999;font-size:12px">Not interested? Reply "no thanks" and we will not email you again.</p></div>`,
     });
     return true;

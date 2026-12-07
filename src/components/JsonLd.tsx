@@ -26,3 +26,27 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
         })),
     };
 }
+
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+    };
+}
+
+export function serviceJsonLd(name: string, description: string, path: string) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name,
+        description,
+        url: `https://stitchbyte.in${path}`,
+        provider: { "@type": "Organization", name: "StitchByte", url: "https://stitchbyte.in" },
+        areaServed: "IN",
+    };
+}

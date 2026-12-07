@@ -3,6 +3,8 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
+import InlineLeadForm from "@/components/InlineLeadForm";
+import { BUSINESS } from "@/data/business";
 
 export interface SeoSection {
     h2: string;
@@ -21,6 +23,12 @@ export interface SeoLandingProps {
     cta: { label: string; href: string };
     waText: string;
     related: { label: string; href: string }[];
+    /** Stored on the lead, e.g. "Meta Ads Jaipur Page" */
+    productName: string;
+    /** One price line, e.g. { label: "Meta Ads management", price: "From ₹15,000", note: "per month, plus ad spend" } */
+    price: { label: string; price: string; note: string };
+    /** One named, real piece of work (or demo) this page points to. */
+    proof: { title: string; text: string; href: string };
 }
 
 export default function SeoLanding(p: SeoLandingProps) {
@@ -50,7 +58,8 @@ export default function SeoLanding(p: SeoLandingProps) {
                 <div className="max-w-3xl mx-auto">
                     <p className="text-sm font-medium text-gray-500 mb-3">{p.eyebrow}</p>
                     <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-gray-950 leading-[1.12] mb-5">{p.h1}</h1>
-                    <p className="text-lg text-gray-600 leading-relaxed mb-8">{p.intro}</p>
+                    <p className="text-lg text-gray-600 leading-relaxed mb-3">{p.intro}</p>
+                    <p className="text-sm font-medium text-gray-700 mb-8">{BUSINESS.serviceArea}.</p>
                     <div className="flex flex-col sm:flex-row gap-3">
                         <Link href={p.cta.href} className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors">
                             {p.cta.label}
@@ -92,6 +101,23 @@ export default function SeoLanding(p: SeoLandingProps) {
                                 </div>
                             ))}
                         </div>
+                    </section>
+
+                    <section aria-label="Price and proof" className="grid sm:grid-cols-2 gap-5">
+                        <div className="rounded-3xl border border-gray-200 p-6">
+                            <p className="text-sm text-gray-500 mb-1">{p.price.label}</p>
+                            <p className="text-3xl font-bold text-gray-950">{p.price.price}</p>
+                            <p className="text-sm text-gray-500 mt-1">{p.price.note}. Written quote before you commit.</p>
+                        </div>
+                        <Link href={p.proof.href} className="block rounded-3xl border border-gray-200 p-6 hover:border-gray-400 transition-colors">
+                            <p className="text-sm text-gray-500 mb-1">Proof</p>
+                            <p className="font-bold text-gray-950">{p.proof.title}</p>
+                            <p className="text-sm text-gray-600 mt-1 leading-relaxed">{p.proof.text}</p>
+                        </Link>
+                    </section>
+
+                    <section id="enquiry">
+                        <InlineLeadForm productName={p.productName} source={p.path} heading="Get a written quote" />
                     </section>
 
                     <section className="rounded-3xl bg-gray-900 text-white p-8 text-center">

@@ -1,29 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Digital Growth & SEO Insights in Alwar",
+export const metadata: Metadata = pageMetadata({
+  title: "Digital Growth and SEO Insights in Alwar",
   description:
-    "Read Stitchbyte insights on SEO, digital presence, web development, and UX/UI to help businesses grow online with practical strategies.",
-  keywords: ["SEO blog", "web development insights", "UX/UI tips", "digital marketing blog", "Stitchbyte blog"],
-  alternates: {
-    canonical: "https://stitchbyte.in/blog",
-  },
-  openGraph: {
-    title: "StitchByte Blog | SEO, Web Development & UX/UI Insights",
-    description:
-      "Read Stitchbyte insights on SEO, digital presence, web development, and UX/UI to help businesses grow online with practical strategies.",
-    type: "website",
-    url: "https://stitchbyte.in/blog",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Stitchbyte Blog" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "StitchByte Blog | SEO, Web Development & UX/UI Insights",
-    description:
-      "Read Stitchbyte insights on SEO, digital presence, web development, and UX/UI to help businesses grow online with practical strategies.",
-    images: ["/og-image.png"],
-  },
-};
+    "Practical guides from StitchByte on websites, Meta Ads, SEO and WhatsApp automation to help businesses in Alwar, Jaipur and across India get more enquiries.",
+  path: "/blog",
+});
 
 export default function BlogLayout({
   children,

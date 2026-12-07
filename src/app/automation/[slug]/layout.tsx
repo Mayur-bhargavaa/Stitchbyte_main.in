@@ -18,17 +18,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  // The root layout adds " | StitchByte" to the page title; social cards do not get the template.
+  const plainTitle = `${item.title}: Video Walkthrough and Architecture`;
+  const pageTitle = withBrand(plainTitle);
+  const pageDescription = metaDescription(item.shortDescription);
+
   return {
-    title: withBrand(`${item.title} — Video Walkthrough & Architecture`),
-    description: metaDescription(item.shortDescription),
+    title: plainTitle,
+    description: pageDescription,
     alternates: {
       canonical: `https://stitchbyte.in/automation/${item.slug}`,
     },
     openGraph: {
-      title: `${item.title} — Video Walkthrough | StitchByte`,
-      description: metaDescription(item.shortDescription),
+      title: pageTitle,
+      description: pageDescription,
       url: `https://stitchbyte.in/automation/${item.slug}`,
-      type: "video.other",
+      siteName: "StitchByte",
+      type: "website",
       images: [
         {
           url: item.videoPoster || "/og-image.png",
@@ -38,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
+    twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: [item.videoPoster || "/og-image.png"] },
   };
 }
 

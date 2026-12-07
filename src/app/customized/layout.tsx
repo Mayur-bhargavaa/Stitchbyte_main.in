@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Custom Web Development in Alwar",
   description:
-    "Get tailored digital solutions from Stitchbyte with SEO strategy, strong digital presence, custom web development, and intuitive UX/UI design.",
-  alternates: {
-    canonical: "https://stitchbyte.in/customized",
-  },
-  openGraph: {
-    title: "Customized Development | SEO, Web & UX/UI Services - StitchByte",
-    description:
-      "Get tailored digital solutions from Stitchbyte with SEO strategy, strong digital presence, custom web development, and intuitive UX/UI design.",
-    type: "website",
-    url: "https://stitchbyte.in/customized",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Customized Development by Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Customized Development | SEO, Web & UX/UI Services - StitchByte",
-    description:
-      "Get tailored digital solutions from Stitchbyte with SEO strategy, strong digital presence, custom web development, and intuitive UX/UI design.",
-    images: ["/og-image.png"],
-  },
-};
+    "Custom websites, web apps and software built around your process by the StitchByte team in Alwar. Share your idea and get a written quote before you commit.",
+  path: "/customized",
+});
 
 export default function CustomizedLayout({
   children,

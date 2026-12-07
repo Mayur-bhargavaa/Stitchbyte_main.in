@@ -31,6 +31,9 @@ export interface IMarketingCaseStudy extends Document {
   testimonialAuthor?: string;
   testimonialDesignation?: string;
   businessImpact?: string;
+  service?: "websites" | "ads" | "automation" | "design" | "";
+  numbersApproved?: boolean;
+  beforeAfter?: { label: string; before: string; after: string; period: string }[];
 }
 
 const MarketingCaseStudySchema = new Schema<IMarketingCaseStudy>(
@@ -63,6 +66,22 @@ const MarketingCaseStudySchema = new Schema<IMarketingCaseStudy>(
     testimonialAuthor: { type: String, default: "" },
     testimonialDesignation: { type: String, default: "" },
     businessImpact: { type: String, default: "" },
+    service: { type: String, enum: ["", "websites", "ads", "automation", "design"], default: "" },
+    numbersApproved: { type: Boolean, default: false },
+    beforeAfter: {
+      type: [
+        new Schema(
+          {
+            label: { type: String, default: "" },
+            before: { type: String, default: "" },
+            after: { type: String, default: "" },
+            period: { type: String, default: "" },
+          },
+          { _id: false }
+        ),
+      ],
+      default: [],
+    },
   },
   {
     timestamps: true,

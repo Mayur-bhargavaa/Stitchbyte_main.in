@@ -1,28 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
+import { BUSINESS } from "@/data/business";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Our Alwar Digital Agency",
   description:
-    "Contact Stitchbyte for SEO, digital presence, web development, and UX/UI solutions. Share your goals and get a clear execution plan.",
-  alternates: {
-    canonical: "https://stitchbyte.in/contact",
-  },
-  openGraph: {
-    title: "Contact StitchByte | SEO, Web Development & UX/UI Support",
-    description:
-      "Contact Stitchbyte for SEO, digital presence, web development, and UX/UI solutions. Share your goals and get a clear execution plan.",
-    type: "website",
-    url: "https://stitchbyte.in/contact",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Contact Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact StitchByte | SEO, Web Development & UX/UI Support",
-    description:
-      "Contact Stitchbyte for SEO, digital presence, web development, and UX/UI solutions. Share your goals and get a clear execution plan.",
-    images: ["/og-image.png"],
-  },
-};
+    "Contact StitchByte in Alwar by call, WhatsApp, email or form. Tell us about your website, ads, automation or design project and we reply within 1 working hour.",
+  path: "/contact",
+});
 
 export default function ContactLayout({
   children,
@@ -32,21 +17,23 @@ export default function ContactLayout({
   const contactPageSchema = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    name: "Contact Stitchbyte",
+    name: "Contact StitchByte",
     description:
-      "Contact Stitchbyte for SEO, digital presence, web development, and UX/UI solutions.",
+      "Contact StitchByte for SEO, digital presence, web development, and UX/UI solutions.",
     url: "https://stitchbyte.in/contact",
     mainEntity: {
       "@type": "Organization",
-      name: "Stitchbyte",
+      name: "StitchByte",
       email: "info@stitchbyte.in",
       telephone: "+919461330819",
       url: "https://stitchbyte.in",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Alwar",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
+        streetAddress: BUSINESS.address.street,
+        addressLocality: BUSINESS.address.locality,
+        addressRegion: BUSINESS.address.region,
+        postalCode: BUSINESS.address.postalCode,
+        addressCountry: BUSINESS.address.country,
       },
     },
   };

@@ -31,16 +31,18 @@ export async function generateMetadata(
     }
 
     const canonicalUrl = `${BASE_URL}/prebuilt/${slug}`;
+    const pageTitle = withBrand(`${product.name} | Prebuilt Software Solutions`);
+    const pageDescription = metaDescription(product.description) || `View features and live demo of ${product.name}, ready-to-deploy software by StitchByte.`;
 
     return {
-        title: withBrand(`${product.name} | Prebuilt Software Solutions`),
-        description: metaDescription(product.description) || `View features and live demo of ${product.name} — ready to deploy software by StitchByte.`,
+        title: pageTitle,
+        description: pageDescription,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: `${product.name} — Prebuilt by StitchByte`,
-            description: metaDescription(product.description) || `View features and live demo of ${product.name} — ready to deploy software by StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             url: canonicalUrl,
             siteName: "StitchByte",
             type: "website",
@@ -48,8 +50,8 @@ export async function generateMetadata(
         },
         twitter: {
             card: "summary_large_image",
-            title: `${product.name} — Prebuilt by StitchByte`,
-            description: metaDescription(product.description) || `View features and live demo of ${product.name} — ready to deploy software by StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             images: [product.image || "/og-image.png"],
         },
     };

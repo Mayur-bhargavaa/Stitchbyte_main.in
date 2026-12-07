@@ -1,5 +1,6 @@
 "use client";
 
+import { cleanSlug } from "@/lib/slug";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,6 +13,9 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 
 import type { CustomProjectData as Project } from "@/lib/content";
+
+// Some stored slugs contain spaces/punctuation; always link to the clean form.
+const projectSlug = cleanSlug;
 
 const marqueeItems = [
     "Built for Your Brand",
@@ -92,7 +96,7 @@ export default function CustomizedClient({ initialProjects }: { initialProjects:
                     <div className="absolute bottom-0 left-0 right-0 bg-gray-900 py-4 overflow-hidden">
                         <div className="flex animate-marquee whitespace-nowrap">
                             {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-                                <span key={i} className="mx-8 text-lg font-medium text-white flex items-center gap-3">
+                                <span key={i} aria-hidden={i >= marqueeItems.length ? true : undefined} className="mx-8 text-lg font-medium text-white flex items-center gap-3">
                                     <span className="w-2 h-2 bg-white rounded-full" />
                                     {item}
                                 </span>
@@ -112,7 +116,7 @@ export default function CustomizedClient({ initialProjects }: { initialProjects:
                             Customized Software Projects
                         </h2>
                         <p className="text-base sm:text-lg text-gray-500 font-normal max-w-2xl mx-auto leading-relaxed mb-8 text-center">
-                            Explore selected builds focused on digital presence, better engagement, and measurable business outcomes.
+                            Explore selected builds focused on digital presence, and better engagement. Results are shown per project where the client has approved them.
                         </p>
 
                         {/* Tabs */}
@@ -237,16 +241,16 @@ export default function CustomizedClient({ initialProjects }: { initialProjects:
                                         </div>
                                         {project.link && project.link !== '#' && (
                                             <Link
-                                                href={`/customized/${project.slug}`}
+                                                href={`/customized/${projectSlug(project.slug)}`}
                                                 className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors"
                                             >
-                                                View Details
+                                                View details<span className="sr-only">: {project.title}</span>
                                                 <ArrowRight className="w-4 h-4" />
                                             </Link>
                                         )}
                                         {(!project.link || project.link === '#') && (
-                                            <Link href={`/customized/${project.slug}`} className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors">
-                                                View Details
+                                            <Link href={`/customized/${projectSlug(project.slug)}`} className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors">
+                                                View details<span className="sr-only">: {project.title}</span>
                                                 <ArrowRight className="w-4 h-4" />
                                             </Link>
                                         )}

@@ -3,86 +3,16 @@ import { NextResponse } from "next/server";
 import connectDB from "@/lib/mongoose";
 import SiteContentSettings from "@/models/SiteContentSettings";
 import { defaultSpotlightReels } from "@/lib/reels-data";
+import { publicReviews, DEFAULT_REVIEWS } from "@/lib/reviews";
 
 export async function GET() {
   try {
     await connectDB();
 
     const settings = await SiteContentSettings.findOne({ key: "homepage" }).lean();
-    const mappedDbReviews = Array.isArray(settings?.reviewCards) && settings.reviewCards.length > 0
-      ? settings.reviewCards
-          .map((item: any) => ({
-            name: typeof item?.name === "string" ? item.name.trim() : "",
-            role: typeof item?.role === "string" ? item.role.trim() : "",
-            reviewTitle: typeof item?.reviewTitle === "string" ? item.reviewTitle.trim() : "",
-            reviewText: typeof item?.reviewText === "string" ? item.reviewText.trim() : "",
-            rating: Math.min(5, Math.max(1, Number(item?.rating) || 5)),
-            avatarUrl: typeof item?.avatarUrl === "string" ? item.avatarUrl.trim() : "",
-            serviceType: typeof item?.serviceType === "string" ? item.serviceType.trim() : "",
-            projectMonth: typeof item?.projectMonth === "string" ? item.projectMonth.trim() : "",
-            projectYear: typeof item?.projectYear === "string" ? item.projectYear.trim() : "",
-            projectSize: typeof item?.projectSize === "string" ? item.projectSize.trim() : "",
-            isVerified: typeof item?.isVerified === "boolean" ? item.isVerified : true,
-            tags: Array.isArray(item?.tags) ? item.tags.filter((t: any) => typeof t === "string" && t.trim()) : [],
-            projectDuration: typeof item?.projectDuration === "string" ? item.projectDuration.trim() : "",
-          }))
-          .filter((item: any) => item.name && item.reviewText)
-      : [];
-
-    const defaultReviews = [
-      {
-        name: "Ritika Sharma",
-        role: "Founder, Basikali",
-        reviewTitle: "Amazing website delivery",
-        reviewText: "StitchByte delivered an amazing website for our brand. The design, speed and overall experience exceeded our expectations. Highly recommended!",
-        rating: 5,
-        isVerified: true,
-        tags: ["Website Development", "UI/UX Design", "SEO"],
-        projectDuration: "Project completed in 2 weeks",
-      },
-      {
-        name: "Aman Khurana",
-        role: "Founder, The Urban Kart",
-        reviewTitle: "High-quality Shopify store",
-        reviewText: "Working with StitchByte was one of the best decisions for our business. They understood our requirements deeply and delivered a high-quality Shopify store with complete brand setup. The team was responsive, professional and delivered on time.",
-        rating: 5,
-        isVerified: true,
-        tags: ["Shopify Development", "Branding", "Performance Marketing"],
-        projectDuration: "Project completed in 3 weeks",
-      },
-      {
-        name: "Karan Mehta",
-        role: "Director, Shivam Garden",
-        reviewTitle: "End-to-end digital growth",
-        reviewText: "Great experience with StitchByte! They handled our social media, ad campaigns and website development end-to-end. We saw a significant growth in leads within the first month itself.",
-        rating: 5,
-        isVerified: true,
-        tags: ["Social Media Management", "Meta Ads", "Website"],
-        projectDuration: "Project completed in 1 month",
-      },
-      {
-        name: "Rohit Sharma",
-        role: "CEO, TechNova Solutions",
-        reviewTitle: "Exceptional UI/UX and code quality",
-        reviewText: "The team at StitchByte transformed our SaaS platform with top-notch design and lightning-fast web performance. Incredible attention to detail!",
-        rating: 5,
-        isVerified: true,
-        tags: ["Full Stack Dev", "Next.js", "UI/UX Redesign"],
-        projectDuration: "Project completed in 4 weeks",
-      },
-      {
-        name: "Sarah Jenkins",
-        role: "Operations Head, Aura Living",
-        reviewTitle: "Scalable e-commerce infrastructure",
-        reviewText: "From discovery to final deployment, communication was crystal clear. Our conversions increased by over 40% after the store redesign.",
-        rating: 5,
-        isVerified: true,
-        tags: ["E-Commerce", "CRO", "Custom Integration"],
-        projectDuration: "Project completed in 3 weeks",
-      },
-    ];
-
-    const reviewCards = mappedDbReviews.length > 0 ? mappedDbReviews : defaultReviews;
+    // One rule set for every page: permission, figures need a case study, name capitalisation (src/lib/reviews.ts).
+    const dbReviews = publicReviews(settings?.reviewCards);
+    const reviewCards = dbReviews.length > 0 ? dbReviews : DEFAULT_REVIEWS;
 
     const dbVideoUrls: string[] = Array.isArray(settings?.spotlightVideoUrls) && settings.spotlightVideoUrls.length > 0
       ? settings.spotlightVideoUrls.filter((u: any) => typeof u === "string" && u.trim().length > 0 && !u.includes("instagram.com"))

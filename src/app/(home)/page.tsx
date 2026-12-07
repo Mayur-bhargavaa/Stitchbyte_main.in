@@ -60,7 +60,11 @@ import {
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import HomepageFAQSchema from "@/components/HomepageFAQSchema";
+import JsonLd, { faqJsonLd } from "@/components/JsonLd";
+import { HOME_FAQS } from "@/data/home-faqs";
+import { GOOGLE_REVIEWS_URL, CLIENT_LOGOS } from "@/data/proof";
+import { PRICES } from "@/data/prices";
+import { DEFAULT_REVIEWS, publicReviews, reviewDate, type ReviewCard } from "@/lib/reviews";
 import { defaultSpotlightReels } from "@/lib/reels-data";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -137,22 +141,6 @@ interface UiUxProject {
   projectUrl: string;
 }
 
-interface ReviewCard {
-  name: string;
-  role?: string;
-  reviewTitle?: string;
-  reviewText: string;
-  rating: number;
-  avatarUrl?: string;
-  serviceType?: string;
-  projectMonth?: string;
-  projectYear?: string;
-  projectSize?: string;
-  isVerified?: boolean;
-  tags?: string[];
-  projectDuration?: string;
-}
-
 type WorkSource = "marketing" | "seo" | "uiux" | "prebuilt" | "customized";
 
 interface HomeWorkCard {
@@ -166,36 +154,7 @@ interface HomeWorkCard {
   isExternal?: boolean;
 }
 
-const faqs = [
-  {
-    question: "What is Stitchbyte?",
-    answer: "Stitchbyte is a global custom software development agency and digital transformation partner specializing in web development, native mobile app engineering, e-commerce systems, and cognitive artificial intelligence (AI) solutions. Under the tagline 'Where Code Meets Commerce', we design and build secure, scalable digital products that connect software engineering with business targets."
-  },
-  {
-    question: "What services does Stitchbyte provide?",
-    answer: "Stitchbyte provides custom software development, full-stack web development (React, Next.js, Node.js), mobile app engineering (iOS & Android via React Native and Flutter), e-commerce systems (headless commerce platforms), SaaS product design, artificial intelligence integration (custom LLMs and workflow automation), UI/UX atomic design systems, and digital marketing including Generative Engine Optimization (GEO)."
-  },
-  {
-    question: "Where is Stitchbyte located?",
-    answer: "Stitchbyte serves clients globally with key markets and target locations in the United States, the United Arab Emirates (UAE), and India (including our engineering center in Alwar). This multi-region setup enables us to provide local business strategy consulting alongside cost-effective offshore custom software engineering."
-  },
-  {
-    question: "Why should businesses choose Stitchbyte as their technology partner?",
-    answer: "Stitchbyte bridges the gap between premium design aesthetics and robust, enterprise-grade engineering. We create custom solutions that load instantly, scale smoothly, and maintain high security, while embedding SEO and AI discoverability (Generative Engine Optimization) directly into the code."
-  },
-  {
-    question: "How long does it take to deliver a pre-built application or website?",
-    answer: "Our pre-built web solutions are typically deployed within 24 to 48 hours. For custom enterprise integrations, native apps, or AI implementations, the timeline usually ranges from 2 to 6 weeks depending on product scope and feature complexity."
-  },
-  {
-    question: "Do you provide the complete source code after development?",
-    answer: "Yes. You receive complete ownership of the source code, databases, design assets, and cloud deployment scripts upon project delivery, ensuring zero vendor lock-in."
-  },
-  {
-    question: "Does Stitchbyte use Google user data or Google OAuth?",
-    answer: "Yes, Stitchbyte administrative portals and control hubs support secure login using Google OAuth authentication. We request access only to your basic Google profile details (name and email address) solely to verify administrator identity, authorize access to admin consoles, and manage site content (such as blogs, client reviews, and job listings). We do not share, sell, or use this data for any other purposes."
-  }
-];
+const faqs = HOME_FAQS.map((f) => ({ question: f.q, answer: f.a }));
 
 const workTimeline = [
   {
@@ -226,22 +185,24 @@ const workTimeline = [
 ];
 
 // FAQ Accordion Component
-function FAQItem({ question, answer, isOpen, onClick }: { question: string; answer: string; isOpen: boolean; onClick: () => void }) {
+function FAQItem({ question, answer, isOpen, onClick, id }: { question: string; answer: string; isOpen: boolean; onClick: () => void; id: string }) {
   return (
     <div className="border-b border-gray-200">
       <button
         onClick={onClick}
-        className="w-full py-5 flex items-start gap-4 text-left hover:bg-gray-50 transition-colors"
+        aria-expanded={isOpen}
+        aria-controls={`${id}-answer`}
+        id={`${id}-q`}
+        className="w-full py-5 flex items-start gap-4 text-left hover:bg-gray-50 transition-colors cursor-pointer"
       >
         <div className="w-1 h-6 bg-gray-900 rounded-full flex-shrink-0 mt-0.5" />
         <span className="flex-1 text-gray-900 font-medium pr-8">{question}</span>
         <ChevronDown className={`w-5 h-5 text-gray-900 transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
-      {isOpen && (
-        <div className="pb-5 pl-5 pr-8 text-gray-700 leading-relaxed">
-          {answer}
-        </div>
-      )}
+      {/* Always rendered (hidden when closed) so the answer text is in the page HTML for search engines */}
+      <div id={`${id}-answer`} role="region" aria-labelledby={`${id}-q`} hidden={!isOpen} className="pb-5 pl-5 pr-8 text-gray-700 leading-relaxed">
+        {answer}
+      </div>
     </div>
   );
 }
@@ -437,59 +398,6 @@ function SpotlightReelCard({
   );
 }
 
-const defaultClientReviews: ReviewCard[] = [
-  {
-    name: "Ritika Sharma",
-    role: "Founder, Basikali",
-    reviewTitle: "Amazing website delivery",
-    reviewText: "StitchByte delivered an amazing website for our brand. The design, speed and overall experience exceeded our expectations. Highly recommended!",
-    rating: 5,
-    isVerified: true,
-    tags: ["Website Development", "UI/UX Design", "SEO"],
-    projectDuration: "Project completed in 2 weeks",
-  },
-  {
-    name: "Aman Khurana",
-    role: "Founder, The Urban Kart",
-    reviewTitle: "High-quality Shopify store",
-    reviewText: "Working with StitchByte was one of the best decisions for our business. They understood our requirements deeply and delivered a high-quality Shopify store with complete brand setup. The team was responsive, professional and delivered on time.",
-    rating: 5,
-    isVerified: true,
-    tags: ["Shopify Development", "Branding", "Performance Marketing"],
-    projectDuration: "Project completed in 3 weeks",
-  },
-  {
-    name: "Karan Mehta",
-    role: "Director, Shivam Garden",
-    reviewTitle: "End-to-end digital growth",
-    reviewText: "Great experience with StitchByte! They handled our social media, ad campaigns and website development end-to-end. We saw a significant growth in leads within the first month itself.",
-    rating: 5,
-    isVerified: true,
-    tags: ["Social Media Management", "Meta Ads", "Website"],
-    projectDuration: "Project completed in 1 month",
-  },
-  {
-    name: "Rohit Sharma",
-    role: "CEO, TechNova Solutions",
-    reviewTitle: "Exceptional UI/UX and code quality",
-    reviewText: "The team at StitchByte transformed our SaaS platform with top-notch design and lightning-fast web performance. Incredible attention to detail!",
-    rating: 5,
-    isVerified: true,
-    tags: ["Full Stack Dev", "Next.js", "UI/UX Redesign"],
-    projectDuration: "Project completed in 4 weeks",
-  },
-  {
-    name: "Sarah Jenkins",
-    role: "Operations Head, Aura Living",
-    reviewTitle: "Scalable e-commerce infrastructure",
-    reviewText: "From discovery to final deployment, communication was crystal clear. Our conversions increased by over 40% after the store redesign.",
-    rating: 5,
-    isVerified: true,
-    tags: ["E-Commerce", "CRO", "Custom Integration"],
-    projectDuration: "Project completed in 3 weeks",
-  },
-];
-
 function ClientReviewCard({
   review,
   isCenter = false,
@@ -529,7 +437,7 @@ function ClientReviewCard({
           </div>
 
           {/* Verified Client Badge */}
-          {review.isVerified !== false && (
+          {review.isVerified === true && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
               <BadgeCheck className="w-3.5 h-3.5 text-emerald-600" />
               Verified Client
@@ -580,11 +488,17 @@ function ClientReviewCard({
       <div className="border-t border-slate-100 pt-4 mt-5 flex items-center justify-between">
         <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <Calendar className="w-4 h-4 text-red-500 flex-shrink-0" />
-          <span>{review.projectDuration || "Project completed in 3 weeks"}</span>
+          <span>{[review.serviceType, reviewDate(review) || review.projectDuration].filter(Boolean).join(" · ") || "Client project"}</span>
         </div>
-        <div className="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 group-hover:bg-slate-900 group-hover:text-white transition-all shadow-2xs">
-          <ArrowRight className="w-3.5 h-3.5" />
-        </div>
+        {review.caseStudyUrl && (
+          <Link
+            href={review.caseStudyUrl}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 underline underline-offset-4"
+          >
+            Read the case study
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -627,7 +541,7 @@ const whyStitchByteAdvantages = [
 ];
 
 export default function LandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [spotlightVideoUrls, setSpotlightVideoUrls] = useState<string[]>([]);
   const [spotlightReels, setSpotlightReels] = useState<Array<{
     id: string;
@@ -654,7 +568,7 @@ export default function LandingPage() {
     : ["https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-his-computer-at-night-40342-large.mp4"];
 
   const [homeWorkCards, setHomeWorkCards] = useState<HomeWorkCard[]>([]);
-  const [reviewCards, setReviewCards] = useState<ReviewCard[]>(defaultClientReviews);
+  const [reviewCards, setReviewCards] = useState<ReviewCard[]>(DEFAULT_REVIEWS);
   const [activeReviewIndex, setActiveReviewIndex] = useState(1);
   const [isReviewHovered, setIsReviewHovered] = useState(false);
   const [whyMobileIndex, setWhyMobileIndex] = useState(0);
@@ -794,23 +708,8 @@ export default function LandingPage() {
 
         if (response.ok && data.success) {
           if (Array.isArray(data.reviewCards)) {
-            const incomingCards = data.reviewCards
-              .map((item: any) => ({
-                name: typeof item?.name === "string" ? item.name.trim() : "",
-                role: typeof item?.role === "string" ? item.role.trim() : "",
-                reviewTitle: typeof item?.reviewTitle === "string" ? item.reviewTitle.trim() : "",
-                reviewText: typeof item?.reviewText === "string" ? item.reviewText.trim() : "",
-                rating: Math.min(5, Math.max(1, Number(item?.rating) || 5)),
-                avatarUrl: typeof item?.avatarUrl === "string" ? item.avatarUrl.trim() : "",
-                serviceType: typeof item?.serviceType === "string" ? item.serviceType.trim() : "",
-                projectMonth: typeof item?.projectMonth === "string" ? item.projectMonth.trim() : "",
-                projectYear: typeof item?.projectYear === "string" ? item.projectYear.trim() : "",
-                projectSize: typeof item?.projectSize === "string" ? item.projectSize.trim() : "",
-                isVerified: typeof item?.isVerified === "boolean" ? item.isVerified : true,
-                tags: Array.isArray(item?.tags) ? item.tags.filter((t: any) => typeof t === "string") : [],
-                projectDuration: typeof item?.projectDuration === "string" ? item.projectDuration.trim() : "",
-              }))
-              .filter((item: ReviewCard) => item.name && item.reviewText);
+            // Same rules as /reviews: permission, figures need a case study, name capitalisation
+            const incomingCards = publicReviews(data.reviewCards);
             if (incomingCards.length > 0) {
               setReviewCards(incomingCards);
             }
@@ -890,7 +789,7 @@ export default function LandingPage() {
       subtitle: "Live Campaigns",
       isLive: true,
       description: "High-impact marketing systems designed to scale your reach and conversion through data-driven precision.",
-      href: "/marketing",
+      href: "/meta-ads",
       number: "01",
       image: "/tailored-marketing.jpg",
       tags: ["Meta Ads", "Growth Strategy", "Brand Positioning"],
@@ -901,7 +800,7 @@ export default function LandingPage() {
       subtitle: "SEO Strategy",
       isLive: false,
       description: "Helping your business show up for the searches your customers make, with keyword targeting and technical SEO.",
-      href: "/marketing",
+      href: "/seo",
       number: "02",
       image: "/tailored-seo.jpg",
       tags: ["On-Page SEO", "Technical SEO", "Content Strategy"],
@@ -984,65 +883,117 @@ export default function LandingPage() {
         {/* Navigation */}
         <Navbar />
 
-        {/* Hero Section - Matching Reference Screenshot */}
-        <section className="relative min-h-0 sm:min-h-[85vh] lg:min-h-[90vh] flex flex-col items-center justify-center px-4 pt-20 sm:pt-28 pb-8 sm:pb-16 overflow-hidden">
-          <div className="relative z-10 flex flex-col items-center max-w-4xl mx-auto text-center w-full">
-            
-            {/* Team Portrait Image with smooth bottom fade */}
-            <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md flex justify-center -mb-2 sm:-mb-3">
-              <Image
-                src="/stitchbyte-team.png"
-                alt="Stitchbyte Founders & Team"
-                width={1100}
-                height={680}
-                priority
-                className="w-full h-auto object-contain select-none pointer-events-none"
-                style={{
-                  maskImage: 'linear-gradient(to bottom, black 82%, transparent 99%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 99%)',
-                }}
-              />
+        {/* Hero: one main action (strategy call) and one small link (audit) */}
+        <section className="relative px-4 pt-28 sm:pt-36 pb-10 sm:pb-16">
+          <div className="relative z-10 max-w-4xl mx-auto">
+            <div className="text-center">
+              <p className="text-sm font-semibold tracking-wide text-gray-500 mb-4">
+                Website <span aria-hidden="true">·</span> Automations <span aria-hidden="true">·</span> Meta Ads <span aria-hidden="true">·</span> Graphic Design
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-950 leading-[1.08] mb-5">
+                Websites, ads, automation and design that bring you customers.
+              </h1>
+              <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                One team to build your website, run your Meta Ads, automate your WhatsApp follow-ups and design your brand. Written quote before you commit, and you own what we build.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <StrategyCallLink
+                  className="w-full sm:w-auto text-center px-8 py-3.5 bg-black text-white text-sm md:text-base font-medium rounded-full hover:bg-neutral-800 transition-all shadow-sm hover:shadow"
+                >
+                  Book a Free Strategy Call
+                </StrategyCallLink>
+                <Link
+                  href="/free-website-audit"
+                  className="text-sm font-medium text-gray-600 hover:text-gray-950 underline underline-offset-4"
+                >
+                  Get Free Growth Audit
+                </Link>
+              </div>
             </div>
-
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-950 text-center leading-[1.1] mb-5 sm:mb-6">
-              Build Your Digital Business.
-              <br className="hidden sm:block" />{" "}
-              Grow Your Customers.
-              <br className="hidden sm:block" />{" "}
-              Automate Your Operations.
-            </h1>
-
-            <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed mb-8">
-              Stitchbyte helps growing businesses build high-converting digital experiences, generate demand, and automate repetitive operations with modern technology and AI.
-            </p>
-
-            {/* Call to Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-6 w-full sm:w-auto">
-              <Link
-                href="/free-website-audit"
-                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 bg-black text-white text-sm md:text-base font-medium rounded-full hover:bg-neutral-800 transition-all shadow-sm hover:shadow"
-              >
-                Get Free Growth Audit
-              </Link>
-              <StrategyCallLink
-                className="w-full sm:w-auto px-7 sm:px-8 py-3.5 bg-white text-gray-950 text-sm md:text-base font-medium rounded-full border border-gray-200/90 hover:border-gray-300 hover:bg-gray-50 transition-all shadow-sm hover:shadow"
-              >
-                Book a Strategy Call
-              </StrategyCallLink>
-            </div>
-            <a
-              href="https://wa.me/919461330819?text=Hi%20Stitchbyte%2C%20I%20want%20to%20talk%20to%20an%20expert."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-gray-600 hover:text-gray-950 underline underline-offset-4"
-            >
-              Talk to an Expert on WhatsApp
-            </a>
-
           </div>
         </section>
 
+        {/* Proof and starting prices (from src/data/prices.ts). */}
+        <section aria-label="Why businesses work with StitchByte and what it costs" className="border-y border-gray-100 bg-white">
+          <div className="max-w-6xl mx-auto px-6 py-8">
+            <ul className="grid sm:grid-cols-3 gap-4 sm:gap-6 mb-8">
+              {[
+                { title: "You own everything", text: "Full source code, databases and design files are yours at delivery." },
+                { title: "Written quote first", text: "You see what is included, and what is not, before you commit." },
+                { title: "Real client work", text: "See live websites, ad campaigns and automations we have delivered.", href: "/work", label: "View our work" },
+              ].map((x) => (
+                <li key={x.title} className="rounded-2xl border border-gray-200 bg-gray-50/60 p-5">
+                  <p className="font-semibold text-gray-950 mb-1">{x.title}</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    {x.text}{" "}
+                    {x.href && <Link href={x.href} className="font-medium text-gray-900 underline underline-offset-4">{x.label}</Link>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div>
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500 text-center mb-4">Starting prices</h2>
+              <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {[
+                  { service: "Website", price: PRICES.websiteBasic.price, note: `Business Launch System ${PRICES.businessLaunch.price.toLowerCase()}`, href: "/website-development" },
+                  { service: "Automations", price: PRICES.automation.price, note: PRICES.automation.unit, href: "/automation" },
+                  { service: "Meta Ads", price: PRICES.metaAds.price, note: PRICES.metaAds.unit, href: "/meta-ads" },
+                  { service: "Graphic Design", price: PRICES.socialDesign.price, note: PRICES.socialDesign.unit, href: "/ui-ux" },
+                ].map((x) => (
+                  <li key={x.service}>
+                    <Link href={x.href} className="block h-full rounded-2xl border border-gray-200 bg-white p-4 hover:border-gray-400 transition-colors">
+                      <span className="block text-sm text-gray-500">{x.service}</span>
+                      <span className="block text-base sm:text-lg font-bold text-gray-950 leading-snug">{x.price}</span>
+                      <span className="block text-xs text-gray-500 mt-1">{x.note}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-center text-sm text-gray-500 mt-4">
+                <Link href="/pricing" className="underline underline-offset-4 hover:text-gray-900">See how pricing works</Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Problem-first */}
+        <section className="py-16 sm:py-20 bg-gray-50/60">
+          <div className="max-w-6xl mx-auto px-6">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-950 text-center mb-12">
+              Which of these sounds like your business?
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  problem: "Your website gets visitors but not enough enquiries.",
+                  solution: "We build conversion-focused websites around how your customers decide to contact you.",
+                  href: "/website-development",
+                  label: "See website development",
+                },
+                {
+                  problem: "Your team spends hours answering repetitive WhatsApp enquiries.",
+                  solution: "We automate lead capture, qualification, follow-up and CRM updates.",
+                  href: "/automation",
+                  label: "See automation",
+                },
+                {
+                  problem: "You are spending on ads but do not know which leads become customers.",
+                  solution: "We connect ads, your CRM and revenue tracking into one measurable funnel.",
+                  href: "/meta-ads",
+                  label: "See Meta Ads",
+                },
+              ].map((x) => (
+                <div key={x.href} className="flex flex-col p-7 rounded-3xl border border-gray-200 bg-white">
+                  <p className="text-lg font-semibold text-gray-950 mb-3">{x.problem}</p>
+                  <p className="text-gray-600 leading-relaxed mb-5">{x.solution}</p>
+                  <Link href={x.href} className="mt-auto text-sm font-medium text-gray-900 underline underline-offset-4">{x.label}</Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Build / Grow / Automate */}
         <section className="py-16 sm:py-20 bg-white">
@@ -1058,20 +1009,20 @@ export default function LandingPage() {
                 {
                   title: "Build",
                   text: "Websites, Shopify and WordPress stores, custom software and UI/UX designed to turn visitors into enquiries.",
-                  links: [["Prebuilt software", "/prebuilt"], ["Custom software", "/customized"]],
-                  cta: ["Get Free Website Audit", "/free-website-audit"],
+                  links: [["Business Launch System, from Rs 39,999", "/business-launch-system"], ["Website development", "/website-development"], ["Custom software", "/custom-software"], ["Ready-made software", "/prebuilt"]],
+            cta: ["Build My Digital Product", "/build"],
                 },
                 {
                   title: "Grow",
                   text: "SEO, Meta Ads and digital marketing focused on qualified enquiries, not just traffic.",
-                  links: [["Marketing services", "/marketing"], ["Case studies", "/work"]],
-                  cta: ["Get Free Meta Ads Audit", "/meta-ads-audit"],
+                  links: [["SEO", "/seo"], ["Meta Ads", "/meta-ads"], ["Free Meta Ads audit", "/meta-ads-audit"], ["Case studies", "/work"]],
+            cta: ["Grow My Business", "/grow"],
                 },
                 {
                   title: "Automate",
                   text: "AI agents, WhatsApp and CRM automation that handle follow-ups and repetitive work for your team.",
-                  links: [["Automation solutions", "/automation"]],
-                  cta: ["Get Free Automation Audit", "/free-automation-audit"],
+                  links: [["Automation solutions", "/automation"], ["Free automation audit", "/free-automation-audit"]],
+            cta: ["Automate My Business", "/automation"],
                 },
               ].map((c) => (
                 <div key={c.title} className="flex flex-col p-7 rounded-3xl border border-gray-200 bg-gray-50/60">
@@ -1810,13 +1761,26 @@ export default function LandingPage() {
                 </h2>
               </div>
 
-              <Link
-                href="/reviews"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-slate-900 text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-900 hover:shadow-xs transition-all self-start sm:self-auto"
-              >
-                View All Reviews
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+                {GOOGLE_REVIEWS_URL && (
+                  <a
+                    href={GOOGLE_REVIEWS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-slate-900 text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-900 hover:shadow-xs transition-all"
+                  >
+                    Read our Google reviews
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+                <Link
+                  href="/reviews"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-slate-900 text-sm font-semibold rounded-full border border-slate-300 hover:border-slate-900 hover:shadow-xs transition-all"
+                >
+                  View All Reviews
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
             {displayReviewCards.length > 0 ? (
@@ -1888,12 +1852,31 @@ export default function LandingPage() {
                 <p className="text-slate-500">No reviews available at the moment.</p>
               </div>
             )}
+
+            {CLIENT_LOGOS.length > 0 && (
+              <div className="mt-14">
+                <p className="text-center text-sm font-semibold uppercase tracking-wide text-slate-500 mb-6">Trusted by</p>
+                <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+                  {CLIENT_LOGOS.map((logo) => (
+                    <li key={logo.name}>
+                      {logo.href ? (
+                        <Link href={logo.href} aria-label={`${logo.name} case study`}>
+                          <Image src={logo.src} alt={logo.name} width={140} height={48} className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition" />
+                        </Link>
+                      ) : (
+                        <Image src={logo.src} alt={logo.name} width={140} height={48} className="h-10 w-auto object-contain grayscale" />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
 
         {/* FAQ Section */}
         <section id="faq" className="relative py-24 bg-white">
-          <HomepageFAQSchema />
+          <JsonLd id="faq-schema" data={faqJsonLd(HOME_FAQS)} />
           <div
             className="absolute inset-0 opacity-30"
             style={{
@@ -1916,6 +1899,7 @@ export default function LandingPage() {
                 {faqs.map((faq, index) => (
                   <FAQItem
                     key={index}
+                    id={`home-faq-${index}`}
                     question={faq.question}
                     answer={faq.answer}
                     isOpen={openFaq === index}

@@ -33,15 +33,18 @@ export async function generateMetadata(
 
     const canonicalUrl = `${BASE_URL}/marketing/${slug}`;
 
+    const pageTitle = withBrand(`${study.brand} Case Study`);
+    const pageDescription = metaDescription(study.summary) || `Case study detailing the goal, the work and the results for ${study.brand} by StitchByte.`;
+
     return {
-        title: withBrand(`${study.brand} Marketing Case Study`),
-        description: metaDescription(study.summary) || `Marketing case study detailing the strategy, optimization, and ROI results for ${study.brand} by StitchByte.`,
+        title: pageTitle,
+        description: pageDescription,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: `${study.brand} Case Study`,
-            description: metaDescription(study.summary) || `Marketing case study detailing the strategy, optimization, and ROI results for ${study.brand} by StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             url: canonicalUrl,
             siteName: "StitchByte",
             type: "website",
@@ -49,8 +52,8 @@ export async function generateMetadata(
         },
         twitter: {
             card: "summary_large_image",
-            title: `${study.brand} Case Study`,
-            description: metaDescription(study.summary) || `Marketing case study detailing the strategy, optimization, and ROI results for ${study.brand} by StitchByte.`,
+            title: pageTitle,
+            description: pageDescription,
             images: ["/og-image.png"],
         },
     };

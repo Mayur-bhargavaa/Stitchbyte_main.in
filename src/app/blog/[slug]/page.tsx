@@ -29,6 +29,9 @@ import ReadingProgressBar from "./ReadingProgressBar";
 import BlogTableOfContents from "./BlogTableOfContents";
 import BlogShareBar from "./BlogShareBar";
 
+import { publicBlogSlug } from "@/lib/blog-slug";
+import { permanentRedirect } from "next/navigation";
+
 const BASE_URL = "https://stitchbyte.in";
 
 // ─── Server-side data fetch ──────────────────────────────────────────────────
@@ -37,7 +40,10 @@ async function getBlog(slug: string) {
         const blog = await blogPrisma.blog.findFirst({
             where: { slug, status: "published" },
         });
-        return blog;
+        if (blog) return blog;
+        // Public URLs are hyphenated from the title, so also match on that.
+        const all = await blogPrisma.blog.findMany({ where: { status: "published" } });
+        return all.find((b) => publicBlogSlug(b.title, b.slug) === slug) || null;
     } catch {
         return null;
     }
@@ -84,19 +90,23 @@ export async function generateMetadata(
         };
     }
 
-    const canonicalUrl = `${BASE_URL}/blog/${blog.slug}`;
+    const pubSlug = publicBlogSlug(blog.title, blog.slug);
+    const canonicalUrl = `${BASE_URL}/blog/${pubSlug}`;
+
+    // One title and one description, reused for the social cards so the page says one thing everywhere.
+    const pageTitle = withBrand(blogSeoTitle(blog.slug, blog.title));
+    const pageDescription = metaDescription(blog.excerpt) || `Read ${blog.title} on the StitchByte blog.`;
 
     return {
-        title: withBrand(blogSeoTitle(blog.slug, blog.title)),
-        description: metaDescription(blog.excerpt) || `Read ${blog.title} on the StitchByte blog.`,
+        title: pageTitle,
+        description: pageDescription,
         authors: [{ name: blog.author }],
-        keywords: blog.tags?.join(", "),
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: blog.title,
-            description: blog.excerpt || "",
+            title: pageTitle,
+            description: pageDescription,
             url: canonicalUrl,
             siteName: "StitchByte",
             type: "article",
@@ -107,8 +117,8 @@ export async function generateMetadata(
         },
         twitter: {
             card: "summary_large_image",
-            title: blog.title,
-            description: blog.excerpt || "",
+            title: pageTitle,
+            description: pageDescription,
             images: [blog.coverImage || "/og-image.png"],
         },
     };
@@ -123,9 +133,13 @@ export default async function SingleBlogPage(
 
     if (!blog) notFound();
 
-    const relatedBlogs = await getRelatedBlogs(slug, blog.category);
+    // Old run-together slugs redirect permanently to the hyphenated one.
+    if (slug !== publicBlogSlug(blog.title, blog.slug)) permanentRedirect(`/blog/${publicBlogSlug(blog.title, blog.slug)}`);
+
+    const relatedBlogs = await getRelatedBlogs(blog.slug, blog.category);
     const headings = extractHeadings(blog.content);
-    const canonicalUrl = `${BASE_URL}/blog/${blog.slug}`;
+    const pubSlug = publicBlogSlug(blog.title, blog.slug);
+    const canonicalUrl = `${BASE_URL}/blog/${pubSlug}`;
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -169,7 +183,7 @@ export default async function SingleBlogPage(
             <JsonLd data={breadcrumbJsonLd([
                 { name: "Home", path: "/" },
                 { name: "Blog", path: "/blog" },
-                { name: blog.title, path: `/blog/${blog.slug}` },
+                { name: blog.title, path: `/blog/${pubSlug}` },
             ])} />
 
             {/* Modern StitchByte Grid Background */}
@@ -253,7 +267,7 @@ export default async function SingleBlogPage(
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <BlogShareBar title={blog.title} slug={blog.slug} />
+                            <BlogShareBar title={blog.title} slug={pubSlug} />
                         </div>
                     </div>
                 </header>
@@ -395,7 +409,7 @@ export default async function SingleBlogPage(
                                 <p className="text-sm font-bold text-gray-900">Enjoyed this article?</p>
                                 <p className="text-xs text-gray-500">Share it with your teammates or network.</p>
                             </div>
-                            <BlogShareBar title={blog.title} slug={blog.slug} />
+                            <BlogShareBar title={blog.title} slug={pubSlug} />
                         </div>
 
                         {/* Author Bio Box — E-E-A-T */}
@@ -421,6 +435,15 @@ export default async function SingleBlogPage(
                                         </Link>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        {/* End-of-post call to action (the sidebar widget is hidden on mobile) */}
+                        <div className="mt-10 rounded-3xl border border-gray-200 bg-gray-50 p-6 sm:p-8">
+                            <h3 className="text-xl font-bold text-gray-950 mb-2">Want this done for your business?</h3>
+                            <p className="text-sm text-gray-600 mb-5">Book a free strategy call. We reply within 1 working hour, and you get a written quote before you commit.</p>
+                            <div className="flex flex-wrap gap-3">
+                                <Link href="/contact" className="inline-flex items-center px-6 py-3 bg-gray-900 text-white text-sm font-medium rounded-full hover:bg-gray-800 transition-colors">Book a Free Strategy Call</Link>
+                                <a href="https://wa.me/919461330819?text=Hi%20StitchByte%2C%20I%20read%20your%20blog%20and%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-800 text-sm font-medium rounded-full hover:bg-white transition-colors"><MessageCircle className="w-4 h-4" /> WhatsApp us</a>
                             </div>
                         </div>
                     </article>
@@ -475,7 +498,7 @@ export default async function SingleBlogPage(
                                 </div>
                                 <div className="flex items-start gap-2.5">
                                     <Zap className="w-4 h-4 text-indigo-600 flex-shrink-0 mt-0.5" />
-                                    <span>Under 2-hour technical support response</span>
+                                    <span>We reply within 1 working hour</span>
                                 </div>
                             </div>
                         </div>
@@ -506,7 +529,7 @@ export default async function SingleBlogPage(
                             {relatedBlogs.map((post) => (
                                 <Link
                                     key={post.id}
-                                    href={`/blog/${post.slug}`}
+                                    href={`/blog/${publicBlogSlug(post.title, post.slug)}`}
                                     className="group bg-white border border-gray-200/90 rounded-3xl overflow-hidden hover:shadow-xl hover:border-indigo-200 transition-all flex flex-col h-full"
                                 >
                                     {post.coverImage && (

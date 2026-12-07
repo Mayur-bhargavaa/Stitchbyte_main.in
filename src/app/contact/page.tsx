@@ -16,18 +16,23 @@ import {
   ArrowRight,
   User,
   AtSign,
-  Paperclip,
 } from "lucide-react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { newEventId, hasMarketingConsent, trackMeta } from "@/lib/meta-events";
+import Link from "next/link";
+import { newEventId, hasMarketingConsent, trackEvent } from "@/lib/meta-events";
+import { BUSINESS, ADDRESS_ONE_LINE, MAPS_LINK, MAPS_EMBED } from "@/data/business";
+
+const SERVICES = ["Website", "Meta Ads and Social Media", "Automation", "Graphic Design and UI/UX", "Ready-made software", "Something else"];
+const BUDGETS = ["Under ₹25k", "₹25k–₹50k", "₹50k–₹1L", "₹1L–₹3L", "₹3L+"];
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    subject: "",
+    service: "",
+    budget: "",
     message: "",
   });
   const [sending, setSending] = useState(false);
@@ -48,9 +53,7 @@ export default function ContactPage() {
         console.error("Error loading tracking data:", err);
       }
 
-      const messageBody = formData.subject
-        ? `[Subject: ${formData.subject}] ${formData.message}`
-        : formData.message;
+      const messageBody = `[Service: ${formData.service}] ${formData.message}`;
 
       const eventId = newEventId();
       const response = await fetch("/api/enquiry", {
@@ -61,6 +64,7 @@ export default function ContactPage() {
           phone: formData.phone,
           email: formData.email || undefined,
           message: messageBody,
+          budget: formData.budget || undefined,
           tracking,
           eventId,
           marketingConsent: hasMarketingConsent(),
@@ -70,9 +74,9 @@ export default function ContactPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Failed to submit enquiry. Please try again.");
 
-      trackMeta("Lead", eventId, { source: "contact_form" });
+      trackEvent("Lead", eventId, { source: "contact_form" });
       setSent(true);
-      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", service: "", budget: "", message: "" });
       setTimeout(() => setSent(false), 5000);
     } catch (err: any) {
       console.error("Error submitting contact form:", err);
@@ -97,14 +101,14 @@ export default function ContactPage() {
     {
       icon: Phone,
       label: "Phone",
-      value: "+91 94613 30819",
-      href: "tel:+919461330819",
+      value: BUSINESS.phoneDisplay,
+      href: `tel:${BUSINESS.phoneTel}`,
     },
     {
       icon: MapPin,
       label: "Location",
-      value: "Alwar, Rajasthan, India",
-      href: "#",
+      value: ADDRESS_ONE_LINE,
+      href: MAPS_LINK,
     },
   ];
 
@@ -256,7 +260,7 @@ export default function ContactPage() {
                   <h2 className="text-2xl font-bold text-gray-900">Tell Us About Your Goals</h2>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-red-50 text-red-500 text-xs font-semibold rounded-full border border-red-100 uppercase tracking-wide">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse inline-block" />
-                    We Reply Within 24 Hours
+                    {BUSINESS.replyPromise}
                   </span>
                 </div>
 
@@ -270,9 +274,12 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    <p className="text-xs text-gray-500">
+                      Fields marked <span className="text-red-600" aria-hidden="true">*</span><span className="sr-only">with an asterisk</span> are required. Working hours: {BUSINESS.hours}.
+                    </p>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Your Name <span className="text-red-600" aria-hidden="true">*</span></label>
                         <div className="flex items-center border border-gray-200 rounded-xl bg-white overflow-hidden focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all">
                           <span className="flex items-center justify-center w-11 h-11 flex-shrink-0">
                             <User className="w-4 h-4 text-gray-400" />
@@ -289,7 +296,7 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">Email Address <span className="text-red-600" aria-hidden="true">*</span></label>
                         <div className="flex items-center border border-gray-200 rounded-xl bg-white overflow-hidden focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all">
                           <span className="flex items-center justify-center w-11 h-11 flex-shrink-0">
                             <AtSign className="w-4 h-4 text-gray-400" />
@@ -328,26 +335,34 @@ export default function ContactPage() {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
-                        <div className="flex items-center border border-gray-200 rounded-xl bg-white overflow-hidden focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all">
-                          <span className="flex items-center justify-center w-11 h-11 flex-shrink-0">
-                            <Paperclip className="w-4 h-4 text-gray-400" />
-                          </span>
-                          <span className="w-px h-5 bg-gray-200 flex-shrink-0" />
-                          <input
-                            type="text"
-                            required
-                            value={formData.subject}
-                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                            className="flex-1 px-3 py-3 bg-transparent text-gray-900 placeholder-gray-400 focus:outline-none text-sm"
-                            placeholder="SEO, website, UX/UI, or digital growth support"
-                          />
-                        </div>
+                        <label htmlFor="contact-service" className="block text-sm font-medium text-gray-700 mb-2">Service you need <span className="text-red-600" aria-hidden="true">*</span></label>
+                        <select
+                          id="contact-service"
+                          required
+                          value={formData.service}
+                          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                          className="w-full border border-gray-200 rounded-xl bg-white px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
+                        >
+                          <option value="" disabled>Choose a service</option>
+                          {SERVICES.map((x) => <option key={x} value={x}>{x}</option>)}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="contact-budget" className="block text-sm font-medium text-gray-700 mb-2">Budget range <span className="text-gray-400 font-normal">(optional)</span></label>
+                        <select
+                          id="contact-budget"
+                          value={formData.budget}
+                          onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                          className="w-full border border-gray-200 rounded-xl bg-white px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-gray-900 focus:ring-1 focus:ring-gray-900"
+                        >
+                          <option value="">Prefer not to say</option>
+                          {BUDGETS.map((x) => <option key={x} value={x}>{x}</option>)}
+                        </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Message <span className="text-red-600" aria-hidden="true">*</span></label>
                       <div className="flex items-start border border-gray-200 rounded-xl bg-white overflow-hidden focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900 transition-all">
                         <span className="flex items-start justify-center w-11 pt-3.5 flex-shrink-0">
                           <MessageSquare className="w-4 h-4 text-gray-400" />
@@ -369,6 +384,11 @@ export default function ContactPage() {
                         {errorText}
                       </div>
                     )}
+
+                    <p className="text-xs text-gray-500">
+                      By sending this form you agree that StitchByte may contact you about your enquiry. We do not sell your details. See our{" "}
+                      <Link href="/privacy" className="underline underline-offset-2 hover:text-gray-900">Privacy Policy</Link>.
+                    </p>
 
                     <button
                       type="submit"
@@ -395,6 +415,18 @@ export default function ContactPage() {
             {/* Right Panel */}
             <div className="lg:col-span-2 space-y-6">
 
+              {/* Tap to call */}
+              <a
+                href={`tel:${BUSINESS.phoneTel}`}
+                className="flex items-center justify-between gap-3 bg-gray-900 text-white rounded-3xl px-8 py-6 hover:bg-gray-800 transition-colors"
+              >
+                <span>
+                  <span className="block text-xs text-white/60 mb-1">Call us ({BUSINESS.hours})</span>
+                  <span className="block text-2xl font-bold tracking-tight">{BUSINESS.phoneDisplay}</span>
+                </span>
+                <Phone className="w-7 h-7 shrink-0" aria-hidden="true" />
+              </a>
+
               {/* Contact Info */}
               <div className="bg-white border border-gray-200 rounded-3xl p-8 overflow-hidden relative">
                 <h2 className="text-xl font-bold text-gray-900 mb-5">Contact Information</h2>
@@ -413,6 +445,23 @@ export default function ContactPage() {
                 </div>
                 <div className="absolute bottom-0 right-0 w-28 h-28 opacity-10 pointer-events-none">
                   <div className="w-full h-full bg-gradient-to-tl from-gray-300 to-transparent rounded-tl-3xl" />
+                </div>
+              </div>
+
+              {/* Map */}
+              <div className="bg-white border border-gray-200 rounded-3xl overflow-hidden">
+                <iframe
+                  title={`Map showing StitchByte, ${ADDRESS_ONE_LINE}`}
+                  src={MAPS_EMBED}
+                  className="w-full h-56 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <div className="p-5">
+                  <p className="text-sm text-gray-700">{ADDRESS_ONE_LINE}</p>
+                  <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-sm font-medium text-gray-900 underline underline-offset-4">
+                    Open in Google Maps
+                  </a>
                 </div>
               </div>
 

@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "SEO & Marketing Services in Alwar",
+export const metadata: Metadata = pageMetadata({
+  title: "Marketing and Creative Samples",
   description:
-    "Explore Stitchbyte marketing case studies across performance marketing and SEO, with real growth outcomes for digital businesses.",
-  alternates: {
-    canonical: "https://stitchbyte.in/marketing",
-  },
-  openGraph: {
-    title: "Marketing Case Studies | Performance Marketing & SEO - StitchByte",
-    description:
-      "Explore Stitchbyte marketing case studies across performance marketing and SEO, with real growth outcomes for digital businesses.",
-    type: "website",
-    url: "https://stitchbyte.in/marketing",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Marketing Case Studies by Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Marketing Case Studies | Performance Marketing & SEO - StitchByte",
-    description:
-      "Explore Stitchbyte marketing case studies across performance marketing and SEO, with real growth outcomes for digital businesses.",
-    images: ["/og-image.png"],
-  },
-};
+    "Samples of marketing creatives, social posts and campaign assets designed by StitchByte for businesses across industries. See the quality before you hire us.",
+  path: "/marketing/samples",
+});
 
 export default function MarketingLayout({
   children,

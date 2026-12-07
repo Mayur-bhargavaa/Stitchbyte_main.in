@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
+import { PRICES } from "@/data/prices";
 import SeoLanding from "@/components/seo/SeoLanding";
 
 const path = "/whatsapp-automation-agency-india";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "WhatsApp Automation for Indian Businesses",
   description:
-    "What WhatsApp automation can and cannot do, practical use cases such as instant lead replies and follow-ups, and how Stitchbyte builds WhatsApp and CRM workflows.",
-  alternates: { canonical: `https://stitchbyte.in${path}` },
-  openGraph: { title: "WhatsApp Automation for Indian Businesses | Stitchbyte", url: `https://stitchbyte.in${path}`, type: "article" },
-};
+    "What WhatsApp automation can and cannot do, practical uses like instant lead replies and follow-ups, and how StitchByte builds WhatsApp and CRM workflows.",
+  path,
+});
 
 export default function Page() {
   return (
     <SeoLanding
+      productName="WhatsApp Automation Page"
+      price={{ label: PRICES.automation.label, price: PRICES.automation.price, note: PRICES.automation.unit }}
+      proof={{ title: "WhatsApp Business Engine demo", text: "A walkthrough of the WhatsApp automation we build. This is a product demo, not a client result.", href: "/automation/whatsapp" }}
       path={path}
       breadcrumb="WhatsApp Automation in India"
       eyebrow="WhatsApp automation for Indian businesses"
       h1="WhatsApp automation that replies to every lead, fast"
       intro="Most Indian customers would rather message than fill a form. If your team answers WhatsApp by hand, slow replies and missed messages quietly cost you customers. Here is what automation can do, and where it needs a person."
       cta={{ label: "Get My Free Automation Audit", href: "/free-automation-audit" }}
-      waText="Hi Stitchbyte, I want to automate WhatsApp for my business."
+      waText="Hi StitchByte, I want to automate WhatsApp for my business."
       sections={[
         {
           h2: "What WhatsApp automation can do",

@@ -3,6 +3,7 @@ import { metaDescription, withBrand } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import connectDB from "@/lib/mongoose";
 import CustomProject from "@/models/CustomProject";
+import { cleanSlug } from "@/lib/slug";
 
 const BASE_URL = "https://stitchbyte.in";
 
@@ -16,7 +17,13 @@ async function checkProjectExists(rawSlug: string) {
     const slug = decodeSlug(rawSlug);
     try {
         await connectDB();
-        const project = await CustomProject.findOne({ slug, isActive: true }).select("title description").lean() as { title: string; description?: string } | null;
+        type P = { title: string; description?: string; slug?: string };
+        let project = await CustomProject.findOne({ slug, isActive: true }).select("title description slug").lean() as P | null;
+        if (!project) {
+            const wanted = cleanSlug(slug);
+            const all = await CustomProject.find({ isActive: true }).select("title description slug").lean() as P[];
+            project = all.find((p) => cleanSlug(p.slug || "") === wanted) || null;
+        }
         return project;
     } catch {
         return null;
@@ -38,17 +45,19 @@ export async function generateMetadata(
         };
     }
 
-    const canonicalUrl = `${BASE_URL}/customized/${slug}`;
+    const canonicalUrl = `${BASE_URL}/customized/${cleanSlug(slug)}`;
+    const pageTitle = withBrand(`${project.title} | Custom Software Case Study`);
+    const pageDescription = metaDescription(project.description) || `Case study detailing how StitchByte designed and built the custom digital platform ${project.title}.`;
 
     return {
-        title: withBrand(`${project.title} | Custom Software Case Study`),
-        description: metaDescription(project.description) || `Case study detailing how StitchByte designed and built the custom digital platform ${project.title}.`,
+        title: pageTitle,
+        description: pageDescription,
         alternates: {
             canonical: canonicalUrl,
         },
         openGraph: {
-            title: project.title,
-            description: metaDescription(project.description) || `Case study detailing how StitchByte designed and built the custom digital platform ${project.title}.`,
+            title: pageTitle,
+            description: pageDescription,
             url: canonicalUrl,
             siteName: "StitchByte",
             type: "website",
@@ -56,8 +65,8 @@ export async function generateMetadata(
         },
         twitter: {
             card: "summary_large_image",
-            title: project.title,
-            description: metaDescription(project.description) || `Case study detailing how StitchByte designed and built the custom digital platform ${project.title}.`,
+            title: pageTitle,
+            description: pageDescription,
             images: ["/og-image.png"],
         },
     };

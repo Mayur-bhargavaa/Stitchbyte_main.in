@@ -2,107 +2,21 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Loader2, Sparkles, Megaphone, ArrowUpRight, BarChart3, Globe, Layers, Store, ShoppingBag, Smartphone, Zap, LucideIcon } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import type { MarketingStudyData } from "@/lib/content";
+import { SERVICE_TABS, SERVICE_LABEL, publicBeforeAfter, studyService, type StudyService } from "@/lib/case-studies";
 
-type WorkType = "marketing" | "seo" | "uiux" | "prebuilt" | "customized";
+type Tab = "all" | StudyService;
 
-interface ProductHighlight {
-  icon: string;
-  label: string;
-}
+export default function WorkClient({ studies }: { studies: MarketingStudyData[] }) {
+  const [activeTab, setActiveTab] = useState<Tab>("all");
 
-interface Product {
-  id: string;
-  name: string;
-  tagline: string;
-  shortDescription: string;
-  highlights: ProductHighlight[];
-}
-
-interface CustomProject {
-  id: string;
-  slug: string;
-  title: string;
-  description: string;
-  technologies: string[];
-}
-
-interface MarketingCaseStudy {
-  id: string;
-  slug: string;
-  brand: string;
-  industry: string;
-  category: "performance" | "seo";
-  summary: string;
-  highlights: string[];
-}
-
-interface UiUxProject {
-  id: string;
-  title: string;
-  projectType: "figma" | "pdf" | "website" | "other";
-  summary: string;
-  tags: string[];
-  projectUrl: string;
-}
-
-interface WorkItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  href: string;
-  type: WorkType;
-  isExternal?: boolean;
-}
-
-const tabOptions: Array<{ value: "all" | "marketing" | "seo"; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "marketing", label: "Marketing" },
-  { value: "seo", label: "SEO" },
-];
-
-export default function WorkClient({ studies }: { studies: MarketingCaseStudy[] }) {
-  const [activeTab, setActiveTab] = useState<"all" | "marketing" | "seo">("all");
-  const loading = false;
-  const error = "";
-
-  // Built from server-provided data so every case-study link is in the server HTML.
-  const items = useMemo<WorkItem[]>(() => {
-    const marketingItems: WorkItem[] = studies
-      .filter((item) => item.category === "performance")
-      .map((item) => ({
-        id: `marketing-${item.id}`,
-        title: item.brand,
-        subtitle: "Marketing Case Study",
-        description: item.summary,
-        tags: item.highlights || [],
-        href: `/marketing/${item.slug}`,
-        type: "marketing",
-      }));
-
-    const seoItems: WorkItem[] = studies
-      .filter((item) => item.category === "seo")
-      .map((item) => ({
-        id: `seo-${item.id}`,
-        title: item.brand,
-        subtitle: "SEO Case Study",
-        description: item.summary,
-        tags: item.highlights || [],
-        href: `/marketing/${item.slug}`,
-        type: "seo",
-      }));
-
-    return [...marketingItems, ...seoItems];
-  }, [studies]);
-
-  const filteredItems = useMemo(() => {
-    if (activeTab === "all") return items;
-    return items.filter((item) => item.type === activeTab);
-  }, [items, activeTab]);
+  const filtered = useMemo(
+    () => (activeTab === "all" ? studies : studies.filter((s) => studyService(s) === activeTab)),
+    [studies, activeTab],
+  );
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
@@ -132,17 +46,18 @@ export default function WorkClient({ studies }: { studies: MarketingCaseStudy[] 
               In One Place
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-gray-500 font-normal max-w-2xl mx-auto leading-relaxed mb-10 text-center">
-              Explore our performance marketing and SEO case studies managed directly from the admin panel.
+              Real projects across websites, ads, automation and design. Any number shown has been approved by the client.
             </p>
           </div>
         </section>
 
         <section className="max-w-6xl mx-auto px-6 py-16">
           <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {tabOptions.map((tab) => (
+            {SERVICE_TABS.map((tab) => (
               <button
                 key={tab.value}
                 onClick={() => setActiveTab(tab.value)}
+                aria-pressed={activeTab === tab.value}
                 className={`px-5 py-2.5 text-sm font-medium rounded-full border transition-colors ${
                   activeTab === tab.value
                     ? "bg-gray-900 border-gray-900 text-white"
@@ -154,159 +69,68 @@ export default function WorkClient({ studies }: { studies: MarketingCaseStudy[] 
             ))}
           </div>
 
-          {loading ? (
-            <div className="flex items-center justify-center py-20 text-gray-500">
-              <Loader2 className="w-8 h-8 animate-spin mr-3" />
-              Loading work items...
-            </div>
-          ) : error ? (
-            <div className="max-w-2xl mx-auto text-center bg-white border border-rose-100 rounded-3xl p-8">
-              <p className="text-rose-600">{error}</p>
-            </div>
-          ) : filteredItems.length === 0 ? (
+          {filtered.length === 0 ? (
             <div className="max-w-2xl mx-auto text-center bg-white border border-gray-200 rounded-3xl p-8">
-              <p className="text-gray-500">No items available in this section yet.</p>
+              <p className="text-gray-700 font-medium mb-2">
+                {activeTab === "all" ? "No case studies yet." : `${SERVICE_LABEL[activeTab]} case studies are coming soon.`}
+              </p>
+              <p className="text-gray-500 mb-5">Ask us for examples of this kind of work and we will share them directly.</p>
+              <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-medium text-gray-900 underline underline-offset-4">
+                Ask for examples
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {filteredItems.map((item, index) => {
-                const layoutIndex = index % 4;
-
-                // Setup custom icons for different services based on their category/type
-                const iconBySource: Record<WorkType, LucideIcon> = {
-                  marketing: BarChart3,
-                  seo: Globe,
-                  uiux: Layers,
-                  prebuilt: Store,
-                  customized: ShoppingBag,
-                };
-                const IconComponent = iconBySource[item.type] || Smartphone;
-
-                // Format numbers like "01", "02", etc.
-                const numberStr = String(index + 1).padStart(2, "0");
-
-                if (layoutIndex === 0) {
-                  // Wide Card (index % 4 === 0)
-                  return (
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filtered.map((study) => {
+                const service = studyService(study);
+                const thumb = study.visualProof?.[0];
+                const numbers = publicBeforeAfter(study);
+                return (
+                  <li key={study.id}>
                     <Link
-                      key={item.id}
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : undefined}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="group relative bg-white rounded-[2rem] border border-slate-200/80 p-8 flex flex-col justify-between md:col-span-2 min-h-[300px] transition-all duration-500 ease-out hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] hover:border-slate-300 hover:-translate-y-1.5 overflow-hidden"
+                      href={`/marketing/${study.slug}`}
+                      className="group h-full flex flex-col bg-white rounded-3xl border border-slate-200/80 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-slate-300 hover:-translate-y-1"
                     >
-                      <div className="flex justify-between items-start mb-6">
-                        <span className="flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-600 border border-emerald-100/50 text-[10px] font-semibold tracking-wider uppercase rounded-full">
-                          <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                          {item.subtitle}
+                      <div className="aspect-[16/10] bg-slate-100 overflow-hidden">
+                        {thumb ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={thumb} alt={`${study.brand} project`} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-slate-400 text-sm font-medium" aria-hidden="true">
+                            {study.brand}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex flex-col flex-1 p-6">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 text-xs font-semibold uppercase tracking-wider">
+                          <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">{SERVICE_LABEL[service]}</span>
+                          <span className="text-slate-400">{study.industry}</span>
+                        </div>
+                        <h2 className="text-xl font-bold text-gray-900 tracking-tight mb-2">{study.brand}</h2>
+                        <p className="text-slate-600 text-sm leading-relaxed line-clamp-3 mb-4">{study.summary}</p>
+
+                        {numbers.length > 0 && (
+                          <dl className="grid gap-2 mb-4">
+                            {numbers.map((n) => (
+                              <div key={n.label} className="rounded-xl bg-slate-50 border border-slate-100 px-3 py-2">
+                                <dt className="text-xs text-slate-500">{n.label}{n.period ? `, ${n.period}` : ""}</dt>
+                                <dd className="text-sm font-semibold text-gray-900">{n.before} <span aria-hidden="true">→</span><span className="sr-only"> to </span> {n.after}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        )}
+
+                        <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-gray-900">
+                          Read the case study
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </span>
-                        <span className="text-sm font-mono text-slate-350 font-semibold">{numberStr}</span>
-                      </div>
-                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mt-auto">
-                        <div className="max-w-md">
-                          <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-4">{item.title}</h3>
-                          <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-100/50">
-                            <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">{item.description}</p>
-                          </div>
-                        </div>
-                        <div className="hidden sm:flex w-24 h-24 bg-slate-50 rounded-2xl border border-slate-100 flex-shrink-0 items-center justify-center text-slate-300 group-hover:scale-110 transition-transform duration-500 relative">
-                          <Megaphone className="w-10 h-10 text-slate-400/80" />
-                          <div className="absolute top-2 right-2 w-1.5 h-1.5 bg-slate-300 rounded-full animate-ping" />
-                        </div>
                       </div>
                     </Link>
-                  );
-                } else if (layoutIndex === 1) {
-                  // Narrow Card (index % 4 === 1)
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : undefined}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="group relative bg-white rounded-[2rem] border border-slate-200/80 p-8 flex flex-col justify-between min-h-[300px] transition-all duration-500 ease-out hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] hover:border-slate-300 hover:-translate-y-1.5 overflow-hidden"
-                    >
-                      <div className="flex justify-between items-start mb-12">
-                        <span className="text-sm font-mono text-slate-355 font-semibold">{numberStr}</span>
-                        <div className="w-9 h-9 rounded-xl border border-blue-100 bg-blue-50/50 flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform duration-500">
-                          <IconComponent className="w-5 h-5" />
-                        </div>
-                      </div>
-                      <div className="mt-auto">
-                        <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase block mb-1">{item.subtitle}</span>
-                        <h3 className="text-2xl font-bold text-gray-900 tracking-tight mb-4">{item.title}</h3>
-                        <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-100/50">
-                          <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">{item.description}</p>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                } else if (layoutIndex === 2) {
-                  // Narrow Card (index % 4 === 2)
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : undefined}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="group relative bg-white rounded-[2rem] border border-slate-200/80 p-8 flex flex-col justify-between min-h-[300px] transition-all duration-500 ease-out hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] hover:border-slate-300 hover:-translate-y-1.5 overflow-hidden"
-                    >
-                      <div className="flex justify-between items-start mb-12">
-                        <span className="text-sm font-mono text-slate-355 font-semibold">{numberStr}</span>
-                        <div className="w-9 h-9 rounded-xl border border-violet-100 bg-violet-50/50 flex items-center justify-center text-violet-500 group-hover:scale-110 transition-transform duration-500">
-                          <IconComponent className="w-5 h-5" />
-                        </div>
-                      </div>
-                      <div className="mt-auto">
-                        <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase block mb-1">{item.subtitle}</span>
-                        <h3 className="text-2xl font-bold text-gray-900 tracking-tight mb-4">{item.title}</h3>
-                        <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-100/50">
-                          <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">{item.description}</p>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                } else {
-                  // Wide Card (index % 4 === 3)
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      target={item.isExternal ? "_blank" : undefined}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className="group relative bg-white rounded-[2rem] border border-slate-200/80 p-8 flex flex-col justify-between md:col-span-2 min-h-[300px] transition-all duration-500 ease-out hover:shadow-[0_25px_50px_rgba(0,0,0,0.04)] hover:border-slate-300 hover:-translate-y-1.5 overflow-hidden"
-                    >
-                      <div className="flex justify-between items-start mb-6">
-                        <div className="flex gap-2">
-                          <span className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 flex items-center justify-center text-[10px] font-mono text-slate-500 font-semibold">&lt;/&gt;</span>
-                          <span className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 flex items-center justify-center text-slate-500">
-                            <Zap className="w-3.5 h-3.5 text-amber-500" />
-                          </span>
-                        </div>
-                        <span className="text-sm font-mono text-slate-350 font-semibold">{numberStr}</span>
-                      </div>
-                      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mt-auto">
-                        <div className="max-w-md">
-                          <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase block mb-1">{item.subtitle}</span>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-4">{item.title}</h3>
-                          <div className="bg-slate-50/50 rounded-2xl p-5 border border-slate-100/50">
-                            <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">{item.description}</p>
-                          </div>
-                        </div>
-                        <div className="hidden sm:block w-40 h-28 bg-slate-900 rounded-xl p-3.5 shadow-inner relative overflow-hidden flex-shrink-0 group-hover:scale-105 transition-transform duration-500">
-                          <div className="flex gap-1.5 mb-2.5">
-                            <div className="w-1.5 h-1.5 bg-red-400 rounded-full" />
-                            <div className="w-1.5 h-1.5 bg-yellow-400 rounded-full" />
-                            <div className="w-1.5 h-1.5 bg-green-400 rounded-full" />
-                          </div>
-                          <span className="font-mono text-[11px] text-emerald-400">&gt; _</span>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                }
+                  </li>
+                );
               })}
-            </div>
+            </ul>
           )}
         </section>
 

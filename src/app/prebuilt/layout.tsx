@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Prebuilt SaaS Solutions in Alwar",
+export const metadata: Metadata = pageMetadata({
+  title: "Ready-made Software You Can Launch in 48 Hours",
   description:
-    "Explore Stitchbyte prebuilt solutions for faster digital launches with modern web development, SEO-ready foundations, and user-friendly UX/UI.",
-  alternates: {
-    canonical: "https://stitchbyte.in/prebuilt",
-  },
-  openGraph: {
-    title: "Prebuilt Solutions | Fast Launch Websites & Apps - StitchByte",
-    description:
-      "Explore Stitchbyte prebuilt solutions for faster digital launches with modern web development, SEO-ready foundations, and user-friendly UX/UI.",
-    type: "website",
-    url: "https://stitchbyte.in/prebuilt",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Prebuilt Solutions by Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Prebuilt Solutions | Fast Launch Websites & Apps - StitchByte",
-    description:
-      "Explore Stitchbyte prebuilt solutions for faster digital launches with modern web development, SEO-ready foundations, and user-friendly UX/UI.",
-    images: ["/og-image.png"],
-  },
-};
+    "Ready-made software with live demos, a one-time price, full source code and set-up on your domain. Explore StitchByte's solutions and typically live within 24 to 48 hours once we have your domain, hosting access and content.",
+  path: "/prebuilt",
+});
 
 export default function PrebuiltLayout({
   children,

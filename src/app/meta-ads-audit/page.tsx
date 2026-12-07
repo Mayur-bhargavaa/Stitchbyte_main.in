@@ -8,7 +8,7 @@ const config: AuditConfig = {
   cta: "Get My Free Ads Audit",
   challengeLabel: "What is happening with your ads?",
   challengePlaceholder: "e.g. We get clicks and messages but they do not turn into customers",
-  waText: "Hi Stitchbyte, I want a free Meta Ads funnel audit.",
+  waText: "Hi StitchByte, I want a free Meta Ads funnel audit.",
   benefits: [
     "See where your ad spend is leaking along the funnel",
     "Find out if the problem is the ad, the offer or the website",

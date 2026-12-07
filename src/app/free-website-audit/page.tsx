@@ -8,7 +8,7 @@ const config: AuditConfig = {
   cta: "Get My Free Audit",
   challengeLabel: "What is your biggest website problem?",
   challengePlaceholder: "e.g. We get visitors but very few enquiries",
-  waText: "Hi Stitchbyte, I want a free website audit.",
+  waText: "Hi StitchByte, I want a free website audit.",
   benefits: [
     "A review of your website from a visitor's point of view",
     "Clear list of what is hurting enquiries, in priority order",

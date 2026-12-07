@@ -1,7 +1,7 @@
 {
-  "name": "Stitchbyte — SEO, Web Development & UX/UI",
-  "short_name": "Stitchbyte",
-  "description": "Stitchbyte helps businesses grow with SEO, stronger digital presence, modern web development, and easy-to-use UX/UI experiences.",
+  "name": "StitchByte — SEO, Web Development & UX/UI",
+  "short_name": "StitchByte",
+  "description": "StitchByte helps businesses grow with SEO, stronger digital presence, modern web development, and easy-to-use UX/UI experiences.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

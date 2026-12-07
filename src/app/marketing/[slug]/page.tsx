@@ -10,6 +10,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd, { breadcrumbJsonLd } from "@/components/JsonLd";
 import { getMarketingStudyStrict, getMarketingStudies } from "@/lib/content";
+import { SERVICE_LABEL, numbersPublic, publicBeforeAfter, studyService } from "@/lib/case-studies";
+import { hasFigureClaim } from "@/lib/reviews";
 
 export const revalidate = 3600;
 
@@ -28,12 +30,21 @@ export default async function MarketingCaseStudyDetailPage(
     notFound();
   }
 
-  const allMetrics = [
-    ...(study.resultsMetrics || []),
-    ...(study.outcomeMetrics || []),
-  ];
+  // The client must approve any number before it is public (set in the admin panel).
+  const approved = numbersPublic(study);
+  const beforeAfter = publicBeforeAfter(study);
+  const allMetrics = approved
+    ? [...(study.resultsMetrics || []), ...(study.outcomeMetrics || [])]
+    : [];
+  // Free text can contain figures too: until approved, drop the paragraphs that do.
+  const safeText = (t?: string) =>
+    approved || !t ? t : t.split(/\n+/).filter((para) => !hasFigureClaim(para)).join("\n\n");
+  const resultText = safeText(study.result);
+  const impactText = safeText(study.businessImpact);
+  const service = studyService(study);
   const hasVisualProof = study.visualProof && study.visualProof.length > 0;
-  const hasHighlights = study.highlights && study.highlights.length > 0;
+  const highlights = (study.highlights || []).filter((h) => approved || !hasFigureClaim(h));
+  const hasHighlights = highlights.length > 0;
   const hasObjectives = study.objectives && study.objectives.length > 0;
 
   return (
@@ -93,7 +104,7 @@ export default async function MarketingCaseStudyDetailPage(
             <div className="flex items-center gap-2 mb-5">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-medium tracking-wider uppercase text-gray-500">
-                {study.industry} Case Study
+                {SERVICE_LABEL[service]} · {study.industry}
               </span>
             </div>
 
@@ -121,6 +132,27 @@ export default async function MarketingCaseStudyDetailPage(
                   className="w-full h-auto object-cover"
                 />
               </div>
+            </div>
+          )}
+
+          {/* ─── Before and after (up to three numbers, each with its period) ─── */}
+          {beforeAfter.length > 0 && (
+            <div className="mb-20">
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8" style={{ fontFamily: "Georgia, serif" }}>
+                Before and after
+              </h2>
+              <dl className="grid sm:grid-cols-3 gap-6">
+                {beforeAfter.map((n) => (
+                  <div key={n.label} className="rounded-2xl border border-gray-200 p-6">
+                    <dt className="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3">{n.label}</dt>
+                    <dd>
+                      <span className="block text-sm text-gray-500">Before: <span className="font-semibold text-gray-900">{n.before}</span></span>
+                      <span className="block text-2xl font-bold text-gray-900 mt-1" style={{ fontFamily: "Georgia, serif" }}>After: {n.after}</span>
+                      {n.period && <span className="block text-xs text-gray-500 mt-2">{n.period}</span>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           )}
 
@@ -162,7 +194,7 @@ export default async function MarketingCaseStudyDetailPage(
                     className="text-2xl sm:text-3xl font-bold text-gray-900"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
-                    The Challenge
+                    The starting point
                   </h2>
                 </div>
                 <div className="md:col-span-8">
@@ -217,7 +249,7 @@ export default async function MarketingCaseStudyDetailPage(
                   {/* Highlights as callout cards */}
                   {hasHighlights && (
                     <div className="mt-10 space-y-4">
-                      {study.highlights.map((h, i) => (
+                      {highlights.map((h, i) => (
                         <div key={i} className="flex items-start gap-4 bg-gray-50 rounded-xl p-5 border border-gray-100">
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0 mt-1.5" />
                           <span className="text-gray-700 text-sm leading-relaxed font-medium">{h}</span>
@@ -242,7 +274,7 @@ export default async function MarketingCaseStudyDetailPage(
                     className="text-2xl sm:text-3xl font-bold text-gray-900"
                     style={{ fontFamily: "Georgia, serif" }}
                   >
-                    Challenges
+                    What got in the way
                   </h2>
                 </div>
                 <div className="md:col-span-8">
@@ -278,7 +310,7 @@ export default async function MarketingCaseStudyDetailPage(
           <div className="border-t border-gray-100 mb-20" />
 
           {/* ─── The Result ─── */}
-          {study.result && (
+          {resultText && (
             <div className="mb-20">
               <div className="grid md:grid-cols-12 gap-8 md:gap-16">
                 <div className="md:col-span-4">
@@ -291,7 +323,7 @@ export default async function MarketingCaseStudyDetailPage(
                 </div>
                 <div className="md:col-span-8">
                   <p className="text-gray-700 text-sm sm:text-base leading-[1.8] whitespace-pre-line font-medium">
-                    {study.result}
+                    {resultText}
                   </p>
                 </div>
               </div>
@@ -358,10 +390,10 @@ export default async function MarketingCaseStudyDetailPage(
           )}
 
           {/* Divider */}
-          {study.businessImpact && <div className="border-t border-gray-100 mb-20" />}
+          {impactText && <div className="border-t border-gray-100 mb-20" />}
 
           {/* ─── Business Impact ─── */}
-          {study.businessImpact && (
+          {impactText && (
             <div className="mb-20">
               <div className="grid md:grid-cols-12 gap-8 md:gap-16">
                 <div className="md:col-span-4">
@@ -374,7 +406,7 @@ export default async function MarketingCaseStudyDetailPage(
                 </div>
                 <div className="md:col-span-8">
                   <p className="text-gray-500 text-sm sm:text-base leading-[1.8] whitespace-pre-line">
-                    {study.businessImpact}
+                    {impactText}
                   </p>
                 </div>
               </div>
@@ -450,17 +482,17 @@ export default async function MarketingCaseStudyDetailPage(
               className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4"
               style={{ fontFamily: "Georgia, serif" }}
             >
-              Ready for similar results?
+              Have a similar problem?
             </h3>
             <p className="text-gray-500 text-sm mb-8 max-w-lg mx-auto">
-              Let&apos;s discuss how our proven strategies can help your business achieve similar growth.
+              Tell us about your business and we will tell you honestly whether and how we can help.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/contact"
                 className="group inline-flex items-center gap-2 px-10 py-5 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-all hover:shadow-xl hover:-translate-y-1"
               >
-                Start Your Project
+                Talk to StitchByte
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link

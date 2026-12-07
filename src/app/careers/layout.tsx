@@ -1,28 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Careers | Join Our Alwar Digital Agency",
+export const metadata: Metadata = pageMetadata({
+  title: "Careers at StitchByte",
   description:
-    "Join Stitchbyte and build impactful SEO, digital presence, web development, and UX/UI solutions for growing businesses.",
-  alternates: {
-    canonical: "https://stitchbyte.in/careers",
-  },
-  openGraph: {
-    title: "Careers at StitchByte | Build SEO, Web & UX/UI Products",
-    description:
-      "Join Stitchbyte and build impactful SEO, digital presence, web development, and UX/UI solutions for growing businesses.",
-    type: "website",
-    url: "https://stitchbyte.in/careers",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Careers at Stitchbyte" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Careers at StitchByte | Build SEO, Web & UX/UI Products",
-    description:
-      "Join Stitchbyte and build impactful SEO, digital presence, web development, and UX/UI solutions for growing businesses.",
-    images: ["/og-image.png"],
-  },
-};
+    "Join StitchByte, an Alwar-based digital agency. See open roles in web development, design and marketing, and apply to work on projects for growing businesses.",
+  path: "/careers",
+});
 
 export default function CareersLayout({
   children,

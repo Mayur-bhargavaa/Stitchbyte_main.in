@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { newEventId, hasMarketingConsent, trackMeta } from "@/lib/meta-events";
+import { newEventId, hasMarketingConsent, trackEvent } from "@/lib/meta-events";
+import { SHOW_ORIGINAL_PRICES, prebuiltTermsLine } from "@/data/prices";
 import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
@@ -106,6 +107,9 @@ const waLink = (text: string) => `${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const categoryLabel = (c: string) =>
     c.toLowerCase() === "saas" ? "SaaS" : c.toLowerCase() === "ecommerce" ? "E-commerce" : c.charAt(0).toUpperCase() + c.slice(1);
 
+// Product copy comes from the database and sometimes contains stray "---" divider lines.
+const stripRules = (t: string) => (t || "").replace(/^\s*-{3,}\s*$/gm, "").trim();
+
 export default function ProductDetailClient({ product }: { product: ProductData }) {
     const [openFaq, setOpenFaq] = useState<number | null>(0);
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -140,7 +144,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
             const data = await response.json();
 
             if (response.ok && data.success) {
-                trackMeta("Lead", eventId, { source: "product_enquiry", product: product.name });
+                trackEvent("Lead", eventId, { source: "product_enquiry", product: product.name });
                 setSubmitSuccess(true);
                 setFormData({ name: "", phone: "", email: "", brand: "", message: "" });
                 setTimeout(() => setSubmitSuccess(false), 8000);
@@ -207,11 +211,12 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                         <div className="mb-8">
                             <div className="flex items-end gap-3 flex-wrap">
                                 <span className="text-5xl font-bold text-gray-900">{product.price}</span>
-                                {product.originalPrice && (
+                                {SHOW_ORIGINAL_PRICES && product.originalPrice && (
                                     <span className="text-xl text-gray-400 line-through mb-1">{product.originalPrice}</span>
                                 )}
                             </div>
                             <p className="text-sm text-gray-500 mt-2">{product.priceNote}</p>
+                            <p className="text-sm text-gray-500 mt-1">{prebuiltTermsLine()}</p>
                         </div>
 
                         {/* CTAs */}
@@ -245,7 +250,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
 
                         <p className="inline-flex items-center gap-1.5 text-sm text-gray-600">
                             <Check className="w-4 h-4 text-emerald-600" />
-                            Deploy in 48 hours
+                            Typically live in 24 to 48 hours once we have your domain, hosting and content
                         </p>
                     </div>
 
@@ -298,7 +303,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                                             <Icon className="w-5 h-5" />
                                         </div>
                                         <h3 className="font-bold text-gray-900 mb-1">{o.title}</h3>
-                                        <p className="text-sm text-gray-600 leading-relaxed">{o.description}</p>
+                                        <p className="text-sm text-gray-600 leading-relaxed">{stripRules(o.description)}</p>
                                     </div>
                                 );
                             })}
@@ -383,7 +388,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                                         </div>
                                         <div>
                                             <h3 className="font-bold text-gray-900 mb-1">{f.title}</h3>
-                                            <p className="text-sm text-gray-600 leading-relaxed">{f.description}</p>
+                                            <p className="text-sm text-gray-600 leading-relaxed">{stripRules(f.description)}</p>
                                         </div>
                                     </div>
                                 );
@@ -427,7 +432,7 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                                         {faq.question}
                                         <ChevronDown className={`w-5 h-5 shrink-0 text-gray-400 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
                                     </button>
-                                    {openFaq === i && <p className="px-5 pb-5 text-gray-600 leading-relaxed">{faq.answer}</p>}
+                                    <p hidden={openFaq !== i} className="px-5 pb-5 text-gray-600 leading-relaxed">{stripRules(faq.answer)}</p>
                                 </div>
                             ))}
                         </div>
@@ -447,12 +452,12 @@ export default function ProductDetailClient({ product }: { product: ProductData 
                         </p>
                         <div className="mb-8">
                             <span className="text-4xl font-bold">{product.price}</span>
-                            {product.originalPrice && <span className="ml-3 text-white/40 line-through">{product.originalPrice}</span>}
+                            {SHOW_ORIGINAL_PRICES && product.originalPrice && <span className="ml-3 text-white/40 line-through">{product.originalPrice}</span>}
                             <p className="text-sm text-white/60 mt-1">{product.priceNote}</p>
                         </div>
                         <p className="flex items-center gap-2 text-white/80 mb-8">
                             <Check className="w-4 h-4 text-emerald-400" />
-                            Deploy in 48 hours
+                            Typically live in 24 to 48 hours once we have your domain, hosting and content
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <a

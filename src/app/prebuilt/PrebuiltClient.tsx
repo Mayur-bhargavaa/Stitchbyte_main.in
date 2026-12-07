@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { SHOW_ORIGINAL_PRICES, prebuiltTermsLine } from "@/data/prices";
 import {
     ArrowRight,
     ArrowUpRight,
@@ -91,7 +92,7 @@ const savingPercent = (p: Product) => {
 
 const benefits = [
     { icon: Code2, title: "100% source code", text: "You own the code. One-time payment, no per-seat or monthly licence." },
-    { icon: Rocket, title: "Deploy in 48 hours", text: "We set it up on your domain and hosting so you can start selling or serving quickly." },
+    { icon: Rocket, title: "Typically live in 24 to 48 hours", text: "Once we have your domain, hosting access, logo and content, we set it up on your domain so you can start selling or serving." },
     { icon: BadgeCheck, title: "Lifetime licence", text: "Use it for as long as your business runs." },
 ];
 
@@ -108,7 +109,7 @@ const faqs = [
     },
     {
         q: "How fast can it go live?",
-        a: "We aim to deploy within 48 hours of confirming your requirements, domain and hosting details.",
+        a: "Typically within 24 to 48 hours after we receive your domain, hosting access, logo and content. If any of these is delayed, go-live moves with it.",
     },
     {
         q: "Can I see it before I buy?",
@@ -153,7 +154,7 @@ export default function PrebuiltClient({ products }: { products: Product[] }) {
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-950 leading-[1.1] mb-5">
                         Prebuilt SaaS software.
                         <br />
-                        <span className="text-gray-500">Live in 48 hours. You own the code.</span>
+                        <span className="text-gray-500">Typically live in 24 to 48 hours after we have your domain and content. You own the code.</span>
                     </h1>
                     <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed mb-8">
                         Skip months of development and the agency price tag. Pick a production-ready platform, try the live demo, and we launch it on your domain.
@@ -278,7 +279,7 @@ export default function PrebuiltClient({ products }: { products: Product[] }) {
                                                         {categoryLabel(product.category)}
                                                     </span>
                                                 )}
-                                                {saving > 0 && !product.comingSoon && (
+                                                {SHOW_ORIGINAL_PRICES && saving > 0 && !product.comingSoon && (
                                                     <span className="px-3 py-1 text-xs font-bold bg-emerald-600 text-white rounded-full">
                                                         {saving}% off
                                                     </span>
@@ -304,10 +305,13 @@ export default function PrebuiltClient({ products }: { products: Product[] }) {
                                                 <div className="flex items-baseline gap-2 mb-6">
                                                     <span className="text-xs uppercase tracking-wider text-gray-400">From</span>
                                                     <span className="text-3xl font-bold text-gray-900">{product.price}</span>
-                                                    {product.originalPrice && (
+                                                    {SHOW_ORIGINAL_PRICES && product.originalPrice && (
                                                         <span className="text-sm text-gray-400 line-through">{product.originalPrice}</span>
                                                     )}
                                                 </div>
+                                            )}
+                                            {product.price && !product.comingSoon && (
+                                                <p className="text-sm text-gray-500 -mt-3 mb-6 max-w-md">{prebuiltTermsLine()}</p>
                                             )}
 
                                             {product.comingSoon ? (
@@ -403,7 +407,7 @@ export default function PrebuiltClient({ products }: { products: Product[] }) {
                                     {f.q}
                                     <ChevronDown className={`w-5 h-5 shrink-0 text-gray-400 transition-transform ${openFaq === i ? "rotate-180" : ""}`} />
                                 </button>
-                                {openFaq === i && <p className="px-5 pb-5 text-gray-600 leading-relaxed">{f.a}</p>}
+                                <p hidden={openFaq !== i} className="px-5 pb-5 text-gray-600 leading-relaxed">{f.a}</p>
                             </div>
                         ))}
                     </div>

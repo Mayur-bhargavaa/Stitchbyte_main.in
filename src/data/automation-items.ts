@@ -57,7 +57,7 @@ export const AUTOMATION_ITEMS: AutomationItem[] = [
       {
         title: "Context-Informed Synthesis",
         description:
-          "The agent queries the relevant vector chunks and generates an accurate, friendly, and conversion-focused response in milliseconds.",
+          "The agent queries the relevant vector chunks and writes a friendly reply from your own content. We test it on your real questions before launch, and anything it is unsure about is handed to a person on your team.",
       },
       {
         title: "Action Execution & CRM Logging",
@@ -72,7 +72,7 @@ export const AUTOMATION_ITEMS: AutomationItem[] = [
       },
       {
         label: "Instant Response",
-        description: "No waiting queue for inbound prospects: every enquiry gets a reply right away.",
+        description: "No waiting queue for inbound prospects: replies are typically sent within seconds, depending on your setup.",
       },
       {
         label: "Always Available",

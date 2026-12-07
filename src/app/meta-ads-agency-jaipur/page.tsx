@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-meta";
+import { PRICES } from "@/data/prices";
 import SeoLanding from "@/components/seo/SeoLanding";
 
 const path = "/meta-ads-agency-jaipur";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Meta Ads Agency for Jaipur Businesses",
   description:
-    "Why Meta (Facebook and Instagram) ads get clicks but no customers, what to check in your funnel, and how Stitchbyte sets up campaigns, landing pages and tracking.",
-  alternates: { canonical: `https://stitchbyte.in${path}` },
-  openGraph: { title: "Meta Ads Agency for Jaipur Businesses | Stitchbyte", url: `https://stitchbyte.in${path}`, type: "article" },
-};
+    "Why Meta ads get clicks but few customers, what to check in your funnel, and how StitchByte sets up ads, landing pages and tracking. From ₹15,000 a month.",
+  path,
+});
 
 export default function Page() {
   return (
     <SeoLanding
+      productName="Meta Ads Jaipur Page"
+      price={{ label: PRICES.metaAds.label, price: PRICES.metaAds.price, note: PRICES.metaAds.unit }}
+      proof={{ title: "Trishaaya: D2C fashion store and Meta Ads", text: "Catalogue and retargeting campaigns for a custom-built online store.", href: "/marketing/trishaaya-ecommerce-growth" }}
       path={path}
       breadcrumb="Meta Ads Agency in Jaipur"
       eyebrow="Meta Ads for Jaipur businesses"
       h1="Meta Ads for Jaipur businesses: fix the funnel, then scale the spend"
       intro="If your Facebook and Instagram ads get clicks and messages but few customers, the problem is rarely just the ad. It is usually somewhere along the path from the ad to the sale. Here is how we look at it."
       cta={{ label: "Get My Free Meta Ads Audit", href: "/meta-ads-audit" }}
-      waText="Hi Stitchbyte, I want help with my Meta ads."
+      waText="Hi StitchByte, I want help with my Meta ads."
       sections={[
         {
           h2: "Why Meta Ads get clicks but no customers",
@@ -62,7 +66,7 @@ export default function Page() {
             "Restaurants and local businesses that want to turn Instagram attention into visits and orders.",
             "E-commerce brands that want better return on ad spend.",
           ],
-          paragraphs: ["Stitchbyte is based in Alwar, Rajasthan."],
+          paragraphs: ["StitchByte is based in Alwar, Rajasthan."],
         },
       ]}
       faqs={[
@@ -73,7 +77,7 @@ export default function Page() {
       ]}
       related={[
         { label: "Free Meta Ads audit", href: "/meta-ads-audit" },
-        { label: "Marketing services", href: "/marketing" },
+        { label: "Marketing services", href: "/meta-ads" },
         { label: "Case studies", href: "/work" },
         { label: "Free website audit", href: "/free-website-audit" },
         { label: "Free automation audit", href: "/free-automation-audit" },
