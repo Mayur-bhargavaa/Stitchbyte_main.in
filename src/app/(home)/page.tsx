@@ -553,14 +553,10 @@ export default function LandingPage() {
     reelUrl?: string;
     isActive?: boolean;
   }>>(defaultSpotlightReels);
-  const [reelStartIndex, setReelStartIndex] = useState(0);
-
-  const nextReel = () => {
-    setReelStartIndex((prev) => (prev + 1) % (spotlightReels.length || 1));
-  };
-
-  const prevReel = () => {
-    setReelStartIndex((prev) => (prev - 1 + (spotlightReels.length || 1)) % (spotlightReels.length || 1));
+  const reelRowRef = useRef<HTMLDivElement>(null);
+  const scrollReels = (dir: 1 | -1) => {
+    const row = reelRowRef.current;
+    if (row) row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" });
   };
 
   const activeVideos = spotlightVideoUrls.length > 0 
@@ -1643,13 +1639,13 @@ export default function LandingPage() {
         <section className="max-w-7xl mx-auto px-6 py-20 sm:py-28 relative overflow-hidden">
           {/* Section Header */}
           <div className="relative text-center mb-14 sm:mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-[#FAF6F0] border border-[#f0dfc8] text-[#c06728] text-xs font-semibold rounded-full mb-3.5 shadow-2xs">
+            <div className="flex w-fit mx-auto items-center gap-1.5 px-3.5 py-1 bg-[#FAF6F0] border border-[#f0dfc8] text-[#c06728] text-xs font-semibold rounded-full mb-3.5 shadow-2xs">
               <Instagram className="w-3.5 h-3.5" />
               <span>FEATURED REEL</span>
             </div>
 
-            <div className="relative inline-block">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-950">
+            <div className="relative block w-fit mx-auto">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl text-center font-extrabold tracking-tight text-gray-950">
                 Behind the Scenes at Stitch<span className="text-[#EF4444]">Byte</span>
               </h2>
               <span className="absolute -top-3 -right-6 text-[#EF4444] text-xl font-bold select-none rotate-12" aria-hidden="true">
@@ -1677,7 +1673,7 @@ export default function LandingPage() {
             {/* Desktop Left / Right Arrow Buttons */}
             <div className="hidden xl:flex items-center justify-between absolute -left-6 -right-6 top-1/2 -translate-y-1/2 pointer-events-none z-20">
               <button
-                onClick={prevReel}
+                onClick={() => scrollReels(-1)}
                 className="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg hover:shadow-xl flex items-center justify-center text-slate-700 hover:text-black hover:scale-105 active:scale-95 transition-all pointer-events-auto cursor-pointer"
                 aria-label="Previous Reel"
               >
@@ -1685,7 +1681,7 @@ export default function LandingPage() {
               </button>
 
               <button
-                onClick={nextReel}
+                onClick={() => scrollReels(1)}
                 className="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg hover:shadow-xl flex items-center justify-center text-slate-700 hover:text-black hover:scale-105 active:scale-95 transition-all pointer-events-auto cursor-pointer"
                 aria-label="Next Reel"
               >
@@ -1693,41 +1689,19 @@ export default function LandingPage() {
               </button>
             </div>
 
-            {/* Mobile: Horizontal Carousel */}
-            <div className="sm:hidden">
-              <div
-                className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-6 -mx-6 px-6"
-                style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
-              >
-                {spotlightReels.map((reel) => (
-                  <div key={reel.id} className="snap-center flex-shrink-0 w-[78vw] max-w-[300px]">
-                    <SpotlightReelCard reel={reel} />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tablet & Desktop: 4 Cards Row matching reference */}
-            <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-              {(spotlightReels.length > 4
-                ? Array.from({ length: 4 }).map((_, i) => spotlightReels[(reelStartIndex + i) % spotlightReels.length])
-                : spotlightReels.slice(0, 4)
-              ).map((reel) => (
-                <SpotlightReelCard key={reel.id} reel={reel} />
-              ))}
-            </div>
-
-            {/* Pagination Indicator Dots */}
-            <div className="flex items-center justify-center gap-2 mt-8">
-              {spotlightReels.slice(0, Math.min(spotlightReels.length, 6)).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setReelStartIndex(i)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    i === (reelStartIndex % Math.max(1, spotlightReels.length)) ? "w-6 bg-black" : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
-                  aria-label={`Go to reel ${i + 1}`}
-                />
+            {/* One horizontal row at every screen size: swipe on phones, arrows on desktop */}
+            <div
+              ref={reelRowRef}
+              className="flex flex-row flex-nowrap gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 -mx-6 px-6 sm:mx-0 sm:px-0 [&>*:first-child]:ml-auto [&>*:last-child]:mr-auto"
+              style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+            >
+              {spotlightReels.map((reel) => (
+                <div
+                  key={reel.id}
+                  className="snap-start shrink-0 w-[72vw] max-w-[300px] sm:w-[calc(33.333%-11px)] sm:max-w-none lg:w-[calc(25%-18px)]"
+                >
+                  <SpotlightReelCard reel={reel} />
+                </div>
               ))}
             </div>
           </div>
