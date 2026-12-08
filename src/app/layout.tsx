@@ -191,7 +191,7 @@ export default function RootLayout({
     "@type": "WebSite",
     "name": "StitchByte",
     "url": "https://stitchbyte.in",
-    "description": "Custom Software Development, Web Development, Mobile Apps & Cognitive AI Solutions.",
+    "description": "Websites, Meta Ads, WhatsApp and CRM automation, and graphic design for growing businesses in Alwar and across India.",
     "publisher": {
       "@id": "https://stitchbyte.in/#organization"
     },
